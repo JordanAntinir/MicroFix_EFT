@@ -3,6 +3,7 @@ package cl.duoc.microfix.microfix_eft.model;
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Cliente {
     //Atributos
@@ -22,9 +23,9 @@ public class Cliente {
     public String getRut() {
         return rut;
     }
-}
-public void setRut(String rut) throws ValidacionException {
-    if (rut == null || rut.trim().isEmpty()) {
-        throw new ValidacionException("El RUT del cliente es obligatorio.");
-    }
 
+    public void setRut(String rut) throws ValidacionException {
+        if (rut == null || rut.trim().isEmpty()) {
+            throw new ValidacionException("El RUT del cliente es obligatorio.");
+        }
+}
