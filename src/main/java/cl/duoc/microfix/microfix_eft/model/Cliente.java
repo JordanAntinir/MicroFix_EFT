@@ -23,3 +23,8 @@ public class Cliente {
         return rut;
     }
 }
+public void setRut(String rut) throws ValidacionException {
+    if (rut == null || rut.trim().isEmpty()) {
+        throw new ValidacionException("El RUT del cliente es obligatorio.");
+    }
+
