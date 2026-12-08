@@ -28,4 +28,7 @@ public class Cliente {
         if (rut == null || rut.trim().isEmpty()) {
             throw new ValidacionException("El RUT del cliente es obligatorio.");
         }
+
+        String limpio = rut.trim().toUpperCase();
+        int indiceGuion = limpio.indexOf('-');
 }
