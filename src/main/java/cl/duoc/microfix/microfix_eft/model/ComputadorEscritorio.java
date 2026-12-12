@@ -30,7 +30,7 @@ public class ComputadorEscritorio extends EquipoComputo{
             int anioCompra,
             String tipoServicio,
             Cliente cliente,
-            String fromatoGabinete,
+            String formatoGabinete,
             boolean refrigeracionLiquida,
             boolean tarjetaGraficaDedicada
     )throws ValidacionException {
