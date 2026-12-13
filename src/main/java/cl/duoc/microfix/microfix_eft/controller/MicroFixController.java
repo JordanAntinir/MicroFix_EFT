@@ -1,5 +1,8 @@
 package cl.duoc.microfix.microfix_eft.controller;
 
+import cl.duoc.microfix.microfix_eft.dao.ClienteDAO;
+import cl.duoc.microfix.microfix_eft.dao.ComputadorEscritorioDAO;
+import cl.duoc.microfix.microfix_eft.dao.NotebookDAO;
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
 import cl.duoc.microfix.microfix_eft.model.Cliente;
 import cl.duoc.microfix.microfix_eft.model.ComputadorEscritorio;
@@ -19,14 +22,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// Controlador principal de la vista JavaFX de MicroFix.
-// Qué hace: recibe las acciones del usuario desde microfix-view.fxml, valida conversiones
-// numéricas y reglas de negocio usando try / catch, y actualiza la tabla y los indicadores.
-// Cómo lo hace: vincula los controles gráficos mediante @FXML, delega toda la lógica al
-// objeto GestorMicroFix y usa ObservableList para sincronizar la TableView.
 public class MicroFixController {
 
     // Controles de Cliente
@@ -68,25 +67,19 @@ public class MicroFixController {
     @FXML private Label lblTotalIngresos;
 
     private final GestorMicroFix gestor = new GestorMicroFix();
+    private final ClienteDAO clienteDAO = new ClienteDAO();
+    private final NotebookDAO notebookDAO = new NotebookDAO();
+    private final ComputadorEscritorioDAO escritorioDAO = new ComputadorEscritorioDAO();
     private final ObservableList<EquipoComputo> listaObservableEquipos = FXCollections.observableArrayList();
 
-    // Método de inicialización ejecutado automáticamente por JavaFX al cargar el FXML.
-    // Qué hace: configura todos los ComboBox, enlaza las columnas de la TableView,
-    // activa el cambio dinámico de formulario y carga datos de ejemplo iniciales.
-    // Cómo lo hace: invoca métodos auxiliares privados para mantener ordenado el arranque.
     @FXML
     public void initialize() {
         configurarCombos();
         configurarTabla();
         configurarCambioTipoEquipo();
-        cargarDatosDemo();
-        refrescarTablaYTotal(gestor.getEquipos());
+        cargarEquiposDesdeBD();
     }
 
-    // Llena las listas desplegables (ComboBox) con las constantes del modelo.
-    // Qué hace: carga tipos de equipo, servicios, estados de batería, formatos de gabinete y filtros.
-    // Cómo lo hace: utiliza FXCollections.observableArrayList(...) tomando las listas inmodificables
-    // definidas en EquipoComputo, Notebook y ComputadorEscritorio (sin usar enum).
     private void configurarCombos() {
         cmbTipoEquipo.setItems(FXCollections.observableArrayList("Notebook", "ComputadorEscritorio"));
         cmbTipoEquipo.setValue("Notebook");
@@ -110,10 +103,6 @@ public class MicroFixController {
         cmbFiltroTipo.setValue("Todos");
     }
 
-    // Configura cómo cada columna de la tabla obtiene su texto desde EquipoComputo.
-    // Qué hace: define qué dato muestra cada columna (código, tipo, marca/modelo, cliente, servicio, estado y costo).
-    // Cómo lo hace: asigna setCellValueFactory con SimpleStringProperty sobre cada celda para evitar
-    // errores de reflexión con module-info.java y aplicar polimorfismo en getTipoEquipo() y calcularCostoMantencion().
     private void configurarTabla() {
         colCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigoOrden()));
         colTipo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTipoEquipo()));
@@ -128,9 +117,6 @@ public class MicroFixController {
         tblEquipos.setItems(listaObservableEquipos);
     }
 
-    // Muestra u oculta los campos según si se selecciona Notebook o ComputadorEscritorio.
-    // Qué hace: alterna entre el panel boxNotebook y boxEscritorio cuando cambia cmbTipoEquipo.
-    // Cómo lo hace: agrega un listener en valueProperty() que ajusta setVisible(...) y setManaged(...).
     private void configurarCambioTipoEquipo() {
         cmbTipoEquipo.valueProperty().addListener((obs, anterior, nuevo) -> {
             boolean esNotebook = "Notebook".equals(nuevo);
@@ -141,48 +127,39 @@ public class MicroFixController {
         });
     }
 
-    // Carga dos órdenes de prueba iniciales para visualizar la tabla al abrir la app.
-    // Qué hace: registra un Notebook y un ComputadorEscritorio de ejemplo en el gestor.
-    // Cómo lo hace: crea los objetos dentro de un bloque try / catch para manejar ValidacionException.
-    private void cargarDatosDemo() {
+    // Lee notebooks y computadores de escritorio desde Oracle Cloud y sincroniza el gestor.
+    private void cargarEquiposDesdeBD() {
         try {
-            Cliente c1 = new Cliente("18456321-7", "Camila Soto", "987654321");
-            Notebook nb = new Notebook(
-                    "MF-0001", "Lenovo", "ThinkPad T14", 2022,
-                    EquipoComputo.SERVICIO_MANTENCION, c1, 14.0, true, Notebook.BATERIA_OPTIMA
-            );
-            gestor.registrarEquipo(nb);
+            List<EquipoComputo> desdeBD = new ArrayList<>();
+            desdeBD.addAll(notebookDAO.listarTodos());
+            desdeBD.addAll(escritorioDAO.listarTodos());
 
-            Cliente c2 = new Cliente("16987452-K", "Matias Rojas", "912345678");
-            ComputadorEscritorio pc = new ComputadorEscritorio(
-                    "MF-0002", "ASUS", "ROG Strix", 2023,
-                    EquipoComputo.SERVICIO_REPARACION_HW, c2,
-                    ComputadorEscritorio.GABINETE_ATX_TORRE, true, true
-            );
-            gestor.registrarEquipo(pc);
+            gestor.getEquipos().clear();
+            for (EquipoComputo eq : desdeBD) {
+                gestor.registrarEquipo(eq);
+            }
+            refrescarTablaYTotal(gestor.getEquipos());
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
+                    "No se pudieron cargar las órdenes desde Oracle Cloud: " + e.getMessage());
         } catch (ValidacionException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error en datos iniciales", e.getMessage());
+            mostrarAlerta(Alert.AlertType.WARNING, "Error de Validación", e.getMessage());
         }
     }
 
-    // Maneja el clic en el botón "Registrar Orden".
-    // Qué hace: lee el formulario, reutiliza o crea el Cliente, instancia Notebook o
-    // ComputadorEscritorio según corresponda, lo registra en el gestor y actualiza la tabla.
-    // Cómo lo hace: envuelve todo el proceso en try / catch para atrapar NumberFormatException
-    // (si año o pantalla no son números) y ValidacionException (si falla una regla del modelo).
     @FXML
     private void handleRegistrarOrden() {
         try {
-            String rut = txtRut.getText();
-            Cliente cliente = gestor.buscarClientePorRut(rut);
+            String rut = txtRut.getText().trim();
+            Cliente cliente = clienteDAO.buscarPorRut(rut);
             if (cliente == null) {
-                cliente = new Cliente(rut, txtNombreCliente.getText(), txtTelefono.getText());
+                cliente = new Cliente(rut, txtNombreCliente.getText().trim(), txtTelefono.getText().trim());
             }
 
             String tipoSeleccionado = cmbTipoEquipo.getValue();
-            String codigo = txtCodigoOrden.getText();
-            String marca = txtMarca.getText();
-            String modelo = txtModelo.getText();
+            String codigo = txtCodigoOrden.getText().trim();
+            String marca = txtMarca.getText().trim();
+            String modelo = txtModelo.getText().trim();
             int anio = Integer.parseInt(txtAnioCompra.getText().trim());
             String servicio = cmbTipoServicio.getValue();
 
@@ -193,18 +170,22 @@ public class MicroFixController {
                         codigo, marca, modelo, anio, servicio, cliente,
                         pantalla, chkCargador.isSelected(), cmbEstadoBateria.getValue()
                 );
+                clienteDAO.insertarSiNoExiste(cliente);
+                notebookDAO.insertar((Notebook) nuevoEquipo);
             } else {
                 nuevoEquipo = new ComputadorEscritorio(
                         codigo, marca, modelo, anio, servicio, cliente,
                         cmbGabinete.getValue(), chkRefrigLiquida.isSelected(), chkGpuDedicada.isSelected()
                 );
+                clienteDAO.insertarSiNoExiste(cliente);
+                escritorioDAO.insertar((ComputadorEscritorio) nuevoEquipo);
             }
 
             gestor.registrarEquipo(nuevoEquipo);
             refrescarTablaYTotal(gestor.getEquipos());
             handleLimpiarFormulario();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Orden Registrada",
-                    "Orden " + nuevoEquipo.getCodigoOrden() + " registrada correctamente.\n"
+                    "Orden " + nuevoEquipo.getCodigoOrden() + " guardada en Oracle Cloud.\n"
                             + nuevoEquipo.generarDetalleGarantia());
 
         } catch (NumberFormatException e) {
@@ -212,13 +193,12 @@ public class MicroFixController {
                     "El año de compra debe ser un entero y las pulgadas un número válido (ej: 15.6).");
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Error de Validación", e.getMessage());
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
+                    "No se pudo guardar en Oracle Cloud: " + e.getMessage());
         }
     }
 
-    // Maneja el clic en "Avanzar Estado Seleccionado".
-    // Qué hace: avanza al siguiente estado secuencial la orden seleccionada en la tabla.
-    // Cómo lo hace: obtiene getSelectionModel().getSelectedItem(), llama a gestor.avanzarEstadoEquipo(...)
-    // dentro de try / catch y refresca la tabla con tblEquipos.refresh().
     @FXML
     private void handleAvanzarEstado() {
         EquipoComputo seleccionado = tblEquipos.getSelectionModel().getSelectedItem();
@@ -230,18 +210,22 @@ public class MicroFixController {
 
         try {
             String nuevoEstado = gestor.avanzarEstadoEquipo(seleccionado.getCodigoOrden());
+            if (seleccionado instanceof Notebook) {
+                notebookDAO.actualizarEstado(seleccionado.getCodigoOrden(), nuevoEstado);
+            } else if (seleccionado instanceof ComputadorEscritorio) {
+                escritorioDAO.actualizarEstado(seleccionado.getCodigoOrden(), nuevoEstado);
+            }
             tblEquipos.refresh();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Estado Actualizado",
                     "La orden " + seleccionado.getCodigoOrden() + " avanzó a: " + nuevoEstado);
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "No se puede avanzar", e.getMessage());
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
+                    "No se pudo actualizar el estado en Oracle Cloud: " + e.getMessage());
         }
     }
 
-    // Muestra el detalle de garantía de la orden seleccionada.
-    // Qué hace: despliega una ventana emergente con los días y condiciones de garantía del equipo.
-    // Cómo lo hace: toma el equipo seleccionado de la tabla y llama a generarDetalleGarantia()
-    // definido en la interfaz Garantizable.
     @FXML
     private void handleVerGarantia() {
         EquipoComputo seleccionado = tblEquipos.getSelectionModel().getSelectedItem();
@@ -256,10 +240,6 @@ public class MicroFixController {
                         + "\nCosto total del servicio: $" + seleccionado.calcularCostoMantencion());
     }
 
-    // Filtra la tabla combinando estado y tipo seleccionados.
-    // Qué hace: muestra en la TableView solo los equipos que cumplen ambos filtros activos.
-    // Cómo lo hace: solicita al gestor los equipos filtrados por estado y luego descarta los que
-    // no coincidan con cmbFiltroTipo si este no está en "Todos".
     @FXML
     private void handleFiltrar() {
         String estado = cmbFiltroEstado.getValue();
@@ -277,9 +257,6 @@ public class MicroFixController {
         listaObservableEquipos.setAll(resultadoFinal);
     }
 
-    // Restablece los filtros a "Todos" y muestra todas las órdenes.
-    // Qué hace: limpia los filtros activos de la vista.
-    // Cómo lo hace: asigna "Todos" a ambos ComboBox de filtro y recarga todos los equipos del gestor.
     @FXML
     private void handleRestablecerFiltros() {
         cmbFiltroEstado.setValue("Todos");
@@ -287,9 +264,6 @@ public class MicroFixController {
         refrescarTablaYTotal(gestor.getEquipos());
     }
 
-    // Limpia todas las cajas de texto y casillas del formulario de ingreso.
-    // Qué hace: deja el formulario listo para ingresar una nueva orden.
-    // Cómo lo hace: ejecuta clear() en los TextField y desmarca los CheckBox.
     @FXML
     private void handleLimpiarFormulario() {
         txtRut.clear();
@@ -305,17 +279,11 @@ public class MicroFixController {
         chkGpuDedicada.setSelected(false);
     }
 
-    // Actualiza la lista visible en la tabla y el indicador superior de ingresos totales.
-    // Qué hace: sincroniza la TableView y el Label lblTotalIngresos tras cualquier cambio.
-    // Cómo lo hace: reemplaza los elementos de listaObservableEquipos y consulta gestor.calcularTotalIngresos().
     private void refrescarTablaYTotal(List<EquipoComputo> lista) {
         listaObservableEquipos.setAll(lista);
         lblTotalIngresos.setText("Total Ingresos: $" + gestor.calcularTotalIngresos());
     }
 
-    // Método auxiliar reutilizable para mostrar mensajes emergentes al usuario.
-    // Qué hace: despliega un cuadro de diálogo JavaFX con título y mensaje claro.
-    // Cómo lo hace: instancia Alert con el tipo recibido, quita el encabezado extra y llama a showAndWait().
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alerta = new Alert(tipo);
         alerta.setTitle(titulo);
