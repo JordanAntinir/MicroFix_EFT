@@ -27,9 +27,9 @@ import java.util.List;
                 ps.setInt(4, notebook.getAnioCompra());
                 ps.setString(5, notebook.getTipoServicio());
                 ps.setString(6, notebook.getEstado());
-                ps.setDouble(7, notebook.getPulgadas());
+                ps.setDouble(7, notebook.getTamanoPantallaPulgadas());
                 ps.setString(8, notebook.getEstadoBateria());
-                ps.setInt(9, notebook.isCargadorOriginal() ? 1 : 0);
+                ps.setInt(9, notebook.isIncluyeCargador() ? 1 : 0);
                 ps.setString(10, notebook.getCliente().getRut());
                 ps.executeUpdate();
             }
