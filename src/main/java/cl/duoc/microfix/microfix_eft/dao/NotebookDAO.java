@@ -60,8 +60,8 @@ import java.util.List;
                             rs.getString("tipo_servicio"),
                             cliente,
                             rs.getDouble("pulgadas"),
-                            rs.getString("estado_bateria"),
-                            rs.getInt("cargador_original") == 1
+                            rs.getInt("cargador_original") == 1,
+                            rs.getString("estado_bateria")
                     );
                     nb.setEstado(rs.getString("estado"));
                     lista.add(nb);
