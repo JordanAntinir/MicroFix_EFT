@@ -16,13 +16,12 @@ public class ConexionBD {
     private static final String PASSWORD = "Jaas_40460562";
 
     public static Connection conectar() throws SQLException {
-        String rutaWallet = resolverRutaWallet();
+        String rutaWallet = resolverRutaWallet().replace("\\", "/");
 
-        // Asegura que Oracle JDBC ubique tnsnames.ora y los archivos de seguridad de la Wallet
         System.setProperty("oracle.net.tns_admin", rutaWallet);
         System.setProperty("TNS_ADMIN", rutaWallet);
 
-        String url = "jdbc:oracle:thin:@" + SERVICIO_TNS + "?TNS_ADMIN=" + rutaWallet;
+        String url = "jdbc:oracle:thin:@" + SERVICIO_TNS;
 
         Properties props = new Properties();
         props.setProperty("user", USUARIO);
@@ -45,8 +44,10 @@ public class ConexionBD {
         String userHome = System.getProperty("user.home");
         List<Path> candidatos = List.of(
                 Paths.get("Wallet_MicroFix"),
+                Paths.get("MicroFix_EFT/Wallet_MicroFix"),
                 Paths.get("src/main/resources/Wallet_MicroFix"),
                 Paths.get(userHome, "Wallet_MicroFix"),
+                Paths.get(userHome, "Downloads/MicroFix_EFT-master/MicroFix_EFT/Wallet_MicroFix"),
                 Paths.get(userHome, "Desktop/Duoc/POO/MicroFix_EFT/Wallet_MicroFix")
         );
 
@@ -58,5 +59,4 @@ public class ConexionBD {
 
         return Paths.get("Wallet_MicroFix").toAbsolutePath().toString();
     }
-
 }
