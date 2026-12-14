@@ -10,7 +10,7 @@ public class Notebook extends EquipoComputo {
 
     public static final String BATERIA_OPTIMA = "Optima";
     public static final String BATERIA_DESGASTADA = "Desgastada";
-    public static final String BATERIA_DANADA = "Danada";
+    public static final String BATERIA_DANADA = "Dañada";
 
     public static final List<String> ESTADOS_BATERIA = Collections.unmodifiableList(Arrays.asList(
             BATERIA_OPTIMA,
