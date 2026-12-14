@@ -206,6 +206,7 @@ public class MicroFixController {
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "No se puede avanzar", e.getMessage());
         } catch (SQLException e) {
+            cargarEquiposDesdeBD();
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
                     "No se pudo actualizar el estado en Oracle Cloud: " + e.getMessage());
         }
@@ -239,19 +240,34 @@ public class MicroFixController {
 
     private void aplicarFiltrosYActualizarTotal() {
         String estado = cmbFiltroEstado.getValue();
-        String tipo = cmbFiltroTipo.getValue();
+        String tipoFiltro = normalizarTipoEquipo(cmbFiltroTipo.getValue());
 
         List<EquipoComputo> filtradosPorEstado = gestor.filtrarPorEstado(estado);
         List<EquipoComputo> resultadoFinal = new ArrayList<>();
 
         for (EquipoComputo eq : filtradosPorEstado) {
-            if (tipo == null || tipo.equalsIgnoreCase("Todos") || eq.getTipoEquipo().equalsIgnoreCase(tipo)) {
+            String tipoEquipo = normalizarTipoEquipo(eq.getTipoEquipo());
+            if (tipoFiltro == null || tipoFiltro.equalsIgnoreCase("Todos") || tipoEquipo.equalsIgnoreCase(tipoFiltro)) {
                 resultadoFinal.add(eq);
             }
         }
 
         listaObservableEquipos.setAll(resultadoFinal);
         lblTotalIngresos.setText("Total Ingresos: $" + gestor.calcularTotalIngresos());
+    }
+
+    private String normalizarTipoEquipo(String tipo) {
+        if (tipo == null) {
+            return null;
+        }
+        String limpio = tipo.trim();
+        if (limpio.equalsIgnoreCase("ComputadorEscritorio") || limpio.equalsIgnoreCase("Computador de Escritorio")) {
+            return "ComputadorEscritorio";
+        }
+        if (limpio.equalsIgnoreCase("Notebook")) {
+            return "Notebook";
+        }
+        return limpio;
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {

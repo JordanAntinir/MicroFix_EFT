@@ -99,10 +99,14 @@ public class FormularioEquipoController {
 
     private void actualizarPanelTipo(String tipo) {
         boolean esNotebook = "Notebook".equals(tipo);
-        boxNotebook.setVisible(esNotebook);
-        boxNotebook.setManaged(esNotebook);
-        boxEscritorio.setVisible(!esNotebook);
-        boxEscritorio.setManaged(!esNotebook);
+        if (boxNotebook != null) {
+            boxNotebook.setVisible(esNotebook);
+            boxNotebook.setManaged(esNotebook);
+        }
+        if (boxEscritorio != null) {
+            boxEscritorio.setVisible(!esNotebook);
+            boxEscritorio.setManaged(!esNotebook);
+        }
     }
 
     private void cargarDatosParaEdicion(EquipoComputo equipo) {
@@ -168,6 +172,9 @@ public class FormularioEquipoController {
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Validación", e.getMessage());
         } catch (SQLException e) {
+            if (onGuardarExitoso != null) {
+                onGuardarExitoso.run();
+            }
             mostrarAlerta(Alert.AlertType.ERROR, "Error en Oracle Cloud", e.getMessage());
         }
     }
