@@ -245,6 +245,8 @@ public class FormularioEquipoController {
     }
 
     private void actualizarOrdenExistente(Cliente clienteForm, int anio) throws ValidacionException, SQLException {
+        String codigoOriginal = equipoEnEdicion.getCodigoOrden();
+
         equipoEnEdicion.setMarca(textoSeguro(txtMarca));
         equipoEnEdicion.setModelo(textoSeguro(txtModelo));
         equipoEnEdicion.setAnioCompra(anio);
@@ -262,7 +264,7 @@ public class FormularioEquipoController {
             nb.setIncluyeCargador(chkCargador.isSelected());
 
             if (gestor != null) {
-                gestor.validarEquipo(nb);
+                gestor.validarEquipo(nb, codigoOriginal);
             }
             if (clienteDAO != null) {
                 clienteDAO.insertarSiNoExiste(clienteForm);
@@ -278,7 +280,7 @@ public class FormularioEquipoController {
             pc.setTarjetaGraficaDedicada(chkGpuDedicada.isSelected());
 
             if (gestor != null) {
-                gestor.validarEquipo(pc);
+                gestor.validarEquipo(pc, codigoOriginal);
             }
             if (clienteDAO != null) {
                 clienteDAO.insertarSiNoExiste(clienteForm);

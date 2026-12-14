@@ -5,33 +5,37 @@
 <?import javafx.scene.layout.*?>
 
 <!-- Vista principal de MicroFix en JavaFX.
-     Muestra totales, filtros, tabla de órdenes y acciones de gestión
-     delegando el registro y edición a una ventana secundaria. -->
+     Muestra totales, filtros, búsqueda en tiempo real, tabla de órdenes
+     y acciones de gestión delegando el registro y edición a una ventana secundaria. -->
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.microfix.microfix_eft.controller.MicroFixController"
             stylesheets="@styles.css"
             styleClass="root-pane"
-            prefWidth="1120.0" prefHeight="680.0">
+            prefWidth="1160.0" prefHeight="680.0">
 
     <!-- Cabecera superior -->
     <top>
         <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="top-bar">
             <Label text="MicroFix - Gestión de Servicio Técnico" styleClass="app-title" />
             <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblCantidadEquipos" text="Equipos: 0" styleClass="kpi-label" />
             <Label fx:id="lblTotalIngresos" text="Total Ingresos: $0" styleClass="kpi-label" />
         </HBox>
     </top>
 
-    <!-- Panel central: Filtros, tabla y acciones -->
+    <!-- Panel central: Filtros, búsqueda, tabla y acciones -->
     <center>
         <VBox spacing="12.0" styleClass="content-box">
             <padding>
                 <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
             </padding>
 
-            <!-- Barra de filtros -->
+            <!-- Barra de filtros y búsqueda en tiempo real (RF3) -->
             <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="filter-bar">
+                <Label text="Buscar:" styleClass="field-label" />
+                <TextField fx:id="txtBuscar" prefWidth="230.0"
+                           promptText="Código (MF-0001), RUT o cliente..." />
                 <Label text="Filtrar por Estado:" styleClass="field-label" />
                 <ComboBox fx:id="cmbFiltroEstado" prefWidth="170.0" onAction="#handleFiltrar" />
                 <Label text="Filtrar por Tipo:" styleClass="field-label" />
