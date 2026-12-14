@@ -1,8 +1,5 @@
 package cl.duoc.microfix.microfix_eft.controller;
 
-import cl.duoc.microfix.microfix_eft.dao.ClienteDAO;
-import cl.duoc.microfix.microfix_eft.dao.ComputadorEscritorioDAO;
-import cl.duoc.microfix.microfix_eft.dao.NotebookDAO;
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
 import cl.duoc.microfix.microfix_eft.model.Cliente;
 import cl.duoc.microfix.microfix_eft.model.ComputadorEscritorio;
@@ -18,7 +15,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
 import java.sql.SQLException;
 
 public class FormularioEquipoController {
@@ -27,31 +23,24 @@ public class FormularioEquipoController {
     @FXML private TextField txtRut;
     @FXML private TextField txtNombreCliente;
     @FXML private TextField txtTelefono;
-
     @FXML private ComboBox<String> cmbTipoEquipo;
     @FXML private TextField txtCodigoOrden;
     @FXML private TextField txtMarca;
     @FXML private TextField txtModelo;
     @FXML private TextField txtAnioCompra;
     @FXML private ComboBox<String> cmbTipoServicio;
-
     @FXML private VBox boxNotebook;
     @FXML private TextField txtPantalla;
     @FXML private ComboBox<String> cmbEstadoBateria;
     @FXML private CheckBox chkCargador;
-
     @FXML private VBox boxEscritorio;
     @FXML private ComboBox<String> cmbGabinete;
     @FXML private CheckBox chkRefrigLiquida;
     @FXML private CheckBox chkGpuDedicada;
-
     @FXML private Button btnGuardar;
     @FXML private Button btnLimpiar;
 
     private GestorMicroFix gestor;
-    private ClienteDAO clienteDAO;
-    private NotebookDAO notebookDAO;
-    private ComputadorEscritorioDAO escritorioDAO;
     private EquipoComputo equipoEnEdicion;
     private Runnable onGuardarExitoso;
 
@@ -63,7 +52,9 @@ public class FormularioEquipoController {
         cmbGabinete.getItems().setAll(ComputadorEscritorio.FORMATOS_GABINETE);
 
         cmbTipoEquipo.valueProperty().addListener((obs, oldVal, newVal) -> actualizarPanelTipo(newVal));
+
         cmbTipoEquipo.setValue("Notebook");
+        actualizarPanelTipo("Notebook");
         cmbTipoServicio.setValue(EquipoComputo.SERVICIO_MANTENCION);
         cmbEstadoBateria.setValue(Notebook.BATERIA_OPTIMA);
         cmbGabinete.setValue(ComputadorEscritorio.GABINETE_ATX_TORRE);
@@ -71,16 +62,10 @@ public class FormularioEquipoController {
 
     public void inicializarDatos(
             GestorMicroFix gestor,
-            ClienteDAO clienteDAO,
-            NotebookDAO notebookDAO,
-            ComputadorEscritorioDAO escritorioDAO,
             EquipoComputo equipoEnEdicion,
             Runnable onGuardarExitoso
     ) {
-        this.gestor = gestor;
-        this.clienteDAO = clienteDAO;
-        this.notebookDAO = notebookDAO;
-        this.escritorioDAO = escritorioDAO;
+        this.gestor = (gestor != null) ? gestor : new GestorMicroFix();
         this.equipoEnEdicion = equipoEnEdicion;
         this.onGuardarExitoso = onGuardarExitoso;
 
@@ -95,6 +80,7 @@ public class FormularioEquipoController {
             btnLimpiar.setDisable(false);
             txtCodigoOrden.setDisable(false);
             cmbTipoEquipo.setDisable(false);
+            actualizarPanelTipo(cmbTipoEquipo.getValue());
         }
     }
 
@@ -103,10 +89,12 @@ public class FormularioEquipoController {
         if (boxNotebook != null) {
             boxNotebook.setVisible(esNotebook);
             boxNotebook.setManaged(esNotebook);
+            boxNotebook.setDisable(!esNotebook);
         }
         if (boxEscritorio != null) {
             boxEscritorio.setVisible(!esNotebook);
             boxEscritorio.setManaged(!esNotebook);
+            boxEscritorio.setDisable(esNotebook);
         }
     }
 
@@ -117,10 +105,8 @@ public class FormularioEquipoController {
             txtNombreCliente.setText(cliente.getNombreCompleto());
             txtTelefono.setText(cliente.getTelefono());
         }
-
         txtCodigoOrden.setText(equipo.getCodigoOrden());
         txtCodigoOrden.setDisable(true);
-
         txtMarca.setText(equipo.getMarca());
         txtModelo.setText(equipo.getModelo());
         txtAnioCompra.setText(String.valueOf(equipo.getAnioCompra()));
@@ -129,12 +115,14 @@ public class FormularioEquipoController {
         if (equipo instanceof Notebook nb) {
             cmbTipoEquipo.setValue("Notebook");
             cmbTipoEquipo.setDisable(true);
+            actualizarPanelTipo("Notebook");
             txtPantalla.setText(String.valueOf(nb.getTamanoPantallaPulgadas()));
             cmbEstadoBateria.setValue(nb.getEstadoBateria());
             chkCargador.setSelected(nb.isIncluyeCargador());
         } else if (equipo instanceof ComputadorEscritorio pc) {
             cmbTipoEquipo.setValue("ComputadorEscritorio");
             cmbTipoEquipo.setDisable(true);
+            actualizarPanelTipo("ComputadorEscritorio");
             cmbGabinete.setValue(pc.getFormatoGabinete());
             chkRefrigLiquida.setSelected(pc.isRefrigeracionLiquida());
             chkGpuDedicada.setSelected(pc.isTarjetaGraficaDedicada());
@@ -145,10 +133,8 @@ public class FormularioEquipoController {
     private void handleGuardarOrden() {
         try {
             validarCamposObligatorios();
-
             String anioTexto = textoSeguro(txtAnioCompra);
             int anio = Integer.parseInt(anioTexto);
-
             Cliente clienteForm = new Cliente(
                     textoSeguro(txtRut),
                     textoSeguro(txtNombreCliente),
@@ -165,7 +151,6 @@ public class FormularioEquipoController {
                 onGuardarExitoso.run();
             }
             cerrarVentana();
-
         } catch (NumberFormatException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Dato numérico inválido",
                     "Verifique que el año de compra sea un entero válido y las pulgadas un número válido (ej: 15.6).");
@@ -226,27 +211,11 @@ public class FormularioEquipoController {
             );
         }
 
-        if (gestor != null) {
-            gestor.validarEquipo(nuevoEquipo);
-        }
-
-        if (clienteDAO != null) {
-            clienteDAO.insertarSiNoExiste(clienteForm);
-        }
-        if (nuevoEquipo instanceof Notebook nb && notebookDAO != null) {
-            notebookDAO.insertar(nb);
-        } else if (nuevoEquipo instanceof ComputadorEscritorio pc && escritorioDAO != null) {
-            escritorioDAO.insertar(pc);
-        }
-
-        if (gestor != null) {
-            gestor.registrarEquipo(nuevoEquipo);
-        }
+        gestor.guardarNuevoEquipo(nuevoEquipo);
     }
 
     private void actualizarOrdenExistente(Cliente clienteForm, int anio) throws ValidacionException, SQLException {
         String codigoOriginal = equipoEnEdicion.getCodigoOrden();
-
         equipoEnEdicion.setMarca(textoSeguro(txtMarca));
         equipoEnEdicion.setModelo(textoSeguro(txtModelo));
         equipoEnEdicion.setAnioCompra(anio);
@@ -262,34 +231,13 @@ public class FormularioEquipoController {
             nb.setTamanoPantallaPulgadas(pulgadas);
             nb.setEstadoBateria(cmbEstadoBateria.getValue());
             nb.setIncluyeCargador(chkCargador.isSelected());
-
-            if (gestor != null) {
-                gestor.validarEquipo(nb, codigoOriginal);
-            }
-            if (clienteDAO != null) {
-                clienteDAO.insertarSiNoExiste(clienteForm);
-                clienteDAO.actualizar(clienteForm);
-            }
-            if (notebookDAO != null) {
-                notebookDAO.actualizar(nb);
-            }
-
         } else if (equipoEnEdicion instanceof ComputadorEscritorio pc) {
             pc.setFormatoGabinete(cmbGabinete.getValue());
             pc.setRefrigeracionLiquida(chkRefrigLiquida.isSelected());
             pc.setTarjetaGraficaDedicada(chkGpuDedicada.isSelected());
-
-            if (gestor != null) {
-                gestor.validarEquipo(pc, codigoOriginal);
-            }
-            if (clienteDAO != null) {
-                clienteDAO.insertarSiNoExiste(clienteForm);
-                clienteDAO.actualizar(clienteForm);
-            }
-            if (escritorioDAO != null) {
-                escritorioDAO.actualizar(pc);
-            }
         }
+
+        gestor.actualizarEquipoPersistido(equipoEnEdicion, codigoOriginal);
     }
 
     @FXML
@@ -310,6 +258,7 @@ public class FormularioEquipoController {
         chkRefrigLiquida.setSelected(false);
         chkGpuDedicada.setSelected(false);
         cmbTipoEquipo.setValue("Notebook");
+        actualizarPanelTipo("Notebook");
         cmbTipoServicio.setValue(EquipoComputo.SERVICIO_MANTENCION);
         cmbEstadoBateria.setValue(Notebook.BATERIA_OPTIMA);
         cmbGabinete.setValue(ComputadorEscritorio.GABINETE_ATX_TORRE);
