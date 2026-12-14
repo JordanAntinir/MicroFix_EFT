@@ -4,7 +4,6 @@ import cl.duoc.microfix.microfix_eft.dao.ClienteDAO;
 import cl.duoc.microfix.microfix_eft.dao.ComputadorEscritorioDAO;
 import cl.duoc.microfix.microfix_eft.dao.NotebookDAO;
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
-import cl.duoc.microfix.microfix_eft.model.Cliente;
 import cl.duoc.microfix.microfix_eft.model.ComputadorEscritorio;
 import cl.duoc.microfix.microfix_eft.model.EquipoComputo;
 import cl.duoc.microfix.microfix_eft.model.Notebook;
@@ -13,47 +12,27 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.CheckBox;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 public class MicroFixController {
 
-    // Controles de Cliente
-    @FXML private TextField txtRut;
-    @FXML private TextField txtNombreCliente;
-    @FXML private TextField txtTelefono;
-
-    // Controles comunes de Equipo
-    @FXML private ComboBox<String> cmbTipoEquipo;
-    @FXML private TextField txtCodigoOrden;
-    @FXML private TextField txtMarca;
-    @FXML private TextField txtModelo;
-    @FXML private TextField txtAnioCompra;
-    @FXML private ComboBox<String> cmbTipoServicio;
-
-    // Controles específicos de Notebook
-    @FXML private VBox boxNotebook;
-    @FXML private TextField txtPantalla;
-    @FXML private ComboBox<String> cmbEstadoBateria;
-    @FXML private CheckBox chkCargador;
-
-    // Controles específicos de Computador de Escritorio
-    @FXML private VBox boxEscritorio;
-    @FXML private ComboBox<String> cmbGabinete;
-    @FXML private CheckBox chkRefrigLiquida;
-    @FXML private CheckBox chkGpuDedicada;
-
-    // Controles de filtro, tabla e ingresos
     @FXML private ComboBox<String> cmbFiltroEstado;
     @FXML private ComboBox<String> cmbFiltroTipo;
     @FXML private TableView<EquipoComputo> tblEquipos;
@@ -76,23 +55,10 @@ public class MicroFixController {
     public void initialize() {
         configurarCombos();
         configurarTabla();
-        configurarCambioTipoEquipo();
         cargarEquiposDesdeBD();
     }
 
     private void configurarCombos() {
-        cmbTipoEquipo.setItems(FXCollections.observableArrayList("Notebook", "ComputadorEscritorio"));
-        cmbTipoEquipo.setValue("Notebook");
-
-        cmbTipoServicio.setItems(FXCollections.observableArrayList(EquipoComputo.TIPOS_SERVICIO));
-        cmbTipoServicio.setValue(EquipoComputo.SERVICIO_MANTENCION);
-
-        cmbEstadoBateria.setItems(FXCollections.observableArrayList(Notebook.ESTADOS_BATERIA));
-        cmbEstadoBateria.setValue(Notebook.BATERIA_OPTIMA);
-
-        cmbGabinete.setItems(FXCollections.observableArrayList(ComputadorEscritorio.FORMATOS_GABINETE));
-        cmbGabinete.setValue(ComputadorEscritorio.GABINETE_ATX_TORRE);
-
         List<String> opcionesEstado = new ArrayList<>();
         opcionesEstado.add("Todos");
         opcionesEstado.addAll(EquipoComputo.ESTADOS_ORDENADOS);
@@ -117,28 +83,18 @@ public class MicroFixController {
         tblEquipos.setItems(listaObservableEquipos);
     }
 
-    private void configurarCambioTipoEquipo() {
-        cmbTipoEquipo.valueProperty().addListener((obs, anterior, nuevo) -> {
-            boolean esNotebook = "Notebook".equals(nuevo);
-            boxNotebook.setVisible(esNotebook);
-            boxNotebook.setManaged(esNotebook);
-            boxEscritorio.setVisible(!esNotebook);
-            boxEscritorio.setManaged(!esNotebook);
-        });
-    }
-
-    // Lee notebooks y computadores de escritorio desde Oracle Cloud y sincroniza el gestor.
     private void cargarEquiposDesdeBD() {
         try {
             List<EquipoComputo> desdeBD = new ArrayList<>();
             desdeBD.addAll(notebookDAO.listarTodos());
             desdeBD.addAll(escritorioDAO.listarTodos());
+            desdeBD.sort(Comparator.comparing(EquipoComputo::getCodigoOrden));
 
-            gestor.getEquipos().clear();
+            gestor.limpiarTodo();
             for (EquipoComputo eq : desdeBD) {
                 gestor.registrarEquipo(eq);
             }
-            refrescarTablaYTotal(gestor.getEquipos());
+            aplicarFiltrosYActualizarTotal();
         } catch (SQLException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
                     "No se pudieron cargar las órdenes desde Oracle Cloud: " + e.getMessage());
@@ -148,54 +104,83 @@ public class MicroFixController {
     }
 
     @FXML
-    private void handleRegistrarOrden() {
+    private void handleNuevaOrden() {
+        abrirFormularioEquipo(null);
+    }
+
+    @FXML
+    private void handleEditarEquipo() {
+        EquipoComputo seleccionado = tblEquipos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin Selección",
+                    "Seleccione una orden en la tabla para editarla.");
+            return;
+        }
+        abrirFormularioEquipo(seleccionado);
+    }
+
+    private void abrirFormularioEquipo(EquipoComputo equipoEnEdicion) {
         try {
-            String rut = txtRut.getText().trim();
-            Cliente cliente = clienteDAO.buscarPorRut(rut);
-            if (cliente == null) {
-                cliente = new Cliente(rut, txtNombreCliente.getText().trim(), txtTelefono.getText().trim());
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/cl/duoc/microfix/microfix_eft/view/formulario_equipo.fxml"));
+            Parent root = loader.load();
+
+            FormularioEquipoController controller = loader.getController();
+            controller.inicializarDatos(
+                    gestor,
+                    clienteDAO,
+                    notebookDAO,
+                    escritorioDAO,
+                    equipoEnEdicion,
+                    this::cargarEquiposDesdeBD
+            );
+
+            Stage stage = new Stage();
+            stage.setTitle(equipoEnEdicion == null ? "Nueva Orden" : "Editar Orden - " + equipoEnEdicion.getCodigoOrden());
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            if (tblEquipos.getScene() != null) {
+                stage.initOwner(tblEquipos.getScene().getWindow());
             }
+            stage.showAndWait();
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de Vista",
+                    "No se pudo abrir el formulario de equipo: " + e.getMessage());
+        }
+    }
 
-            String tipoSeleccionado = cmbTipoEquipo.getValue();
-            String codigo = txtCodigoOrden.getText().trim();
-            String marca = txtMarca.getText().trim();
-            String modelo = txtModelo.getText().trim();
-            int anio = Integer.parseInt(txtAnioCompra.getText().trim());
-            String servicio = cmbTipoServicio.getValue();
+    @FXML
+    private void handleEliminarEquipo() {
+        EquipoComputo seleccionado = tblEquipos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin Selección",
+                    "Seleccione una orden en la tabla para eliminarla.");
+            return;
+        }
 
-            EquipoComputo nuevoEquipo;
-            if ("Notebook".equals(tipoSeleccionado)) {
-                double pantalla = Double.parseDouble(txtPantalla.getText().trim());
-                nuevoEquipo = new Notebook(
-                        codigo, marca, modelo, anio, servicio, cliente,
-                        pantalla, chkCargador.isSelected(), cmbEstadoBateria.getValue()
-                );
-                clienteDAO.insertarSiNoExiste(cliente);
-                notebookDAO.insertar((Notebook) nuevoEquipo);
-            } else {
-                nuevoEquipo = new ComputadorEscritorio(
-                        codigo, marca, modelo, anio, servicio, cliente,
-                        cmbGabinete.getValue(), chkRefrigLiquida.isSelected(), chkGpuDedicada.isSelected()
-                );
-                clienteDAO.insertarSiNoExiste(cliente);
-                escritorioDAO.insertar((ComputadorEscritorio) nuevoEquipo);
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar Eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Desea eliminar la orden " + seleccionado.getCodigoOrden()
+                + " (" + seleccionado.getMarca() + " " + seleccionado.getModelo() + ") de Oracle Cloud?");
+
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            if (seleccionado instanceof Notebook) {
+                notebookDAO.eliminarPorCodigo(seleccionado.getCodigoOrden());
+            } else if (seleccionado instanceof ComputadorEscritorio) {
+                escritorioDAO.eliminarPorCodigo(seleccionado.getCodigoOrden());
             }
-
-            gestor.registrarEquipo(nuevoEquipo);
-            refrescarTablaYTotal(gestor.getEquipos());
-            handleLimpiarFormulario();
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Orden Registrada",
-                    "Orden " + nuevoEquipo.getCodigoOrden() + " guardada en Oracle Cloud.\n"
-                            + nuevoEquipo.generarDetalleGarantia());
-
-        } catch (NumberFormatException e) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Formato Numérico Inválido",
-                    "El año de compra debe ser un entero y las pulgadas un número válido (ej: 15.6).");
-        } catch (ValidacionException e) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Error de Validación", e.getMessage());
+            cargarEquiposDesdeBD();
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Orden Eliminada",
+                    "La orden " + seleccionado.getCodigoOrden() + " fue eliminada correctamente.");
         } catch (SQLException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
-                    "No se pudo guardar en Oracle Cloud: " + e.getMessage());
+                    "No se pudo eliminar la orden en Oracle Cloud: " + e.getMessage());
         }
     }
 
@@ -215,7 +200,7 @@ public class MicroFixController {
             } else if (seleccionado instanceof ComputadorEscritorio) {
                 escritorioDAO.actualizarEstado(seleccionado.getCodigoOrden(), nuevoEstado);
             }
-            tblEquipos.refresh();
+            aplicarFiltrosYActualizarTotal();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Estado Actualizado",
                     "La orden " + seleccionado.getCodigoOrden() + " avanzó a: " + nuevoEstado);
         } catch (ValidacionException e) {
@@ -242,6 +227,17 @@ public class MicroFixController {
 
     @FXML
     private void handleFiltrar() {
+        aplicarFiltrosYActualizarTotal();
+    }
+
+    @FXML
+    private void handleRestablecerFiltros() {
+        cmbFiltroEstado.setValue("Todos");
+        cmbFiltroTipo.setValue("Todos");
+        aplicarFiltrosYActualizarTotal();
+    }
+
+    private void aplicarFiltrosYActualizarTotal() {
         String estado = cmbFiltroEstado.getValue();
         String tipo = cmbFiltroTipo.getValue();
 
@@ -249,38 +245,12 @@ public class MicroFixController {
         List<EquipoComputo> resultadoFinal = new ArrayList<>();
 
         for (EquipoComputo eq : filtradosPorEstado) {
-            if (tipo == null || tipo.equals("Todos") || eq.getTipoEquipo().equals(tipo)) {
+            if (tipo == null || tipo.equalsIgnoreCase("Todos") || eq.getTipoEquipo().equalsIgnoreCase(tipo)) {
                 resultadoFinal.add(eq);
             }
         }
 
         listaObservableEquipos.setAll(resultadoFinal);
-    }
-
-    @FXML
-    private void handleRestablecerFiltros() {
-        cmbFiltroEstado.setValue("Todos");
-        cmbFiltroTipo.setValue("Todos");
-        refrescarTablaYTotal(gestor.getEquipos());
-    }
-
-    @FXML
-    private void handleLimpiarFormulario() {
-        txtRut.clear();
-        txtNombreCliente.clear();
-        txtTelefono.clear();
-        txtCodigoOrden.clear();
-        txtMarca.clear();
-        txtModelo.clear();
-        txtAnioCompra.clear();
-        txtPantalla.clear();
-        chkCargador.setSelected(false);
-        chkRefrigLiquida.setSelected(false);
-        chkGpuDedicada.setSelected(false);
-    }
-
-    private void refrescarTablaYTotal(List<EquipoComputo> lista) {
-        listaObservableEquipos.setAll(lista);
         lblTotalIngresos.setText("Total Ingresos: $" + gestor.calcularTotalIngresos());
     }
 

@@ -14,10 +14,14 @@ import java.util.List;
 public class ClienteDAO {
 
     public Cliente buscarPorRut(String rut) throws SQLException, ValidacionException {
-        String sql = "SELECT rut, nombre, telefono FROM CLIENTES WHERE rut = ?";
+        if (rut == null || rut.trim().isEmpty()) {
+            return null;
+        }
+        String rutLimpio = rut.trim().toUpperCase();
+        String sql = "SELECT rut, nombre, telefono FROM CLIENTES WHERE UPPER(TRIM(rut)) = ?";
         try (Connection conn = ConexionBD.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, rut);
+            ps.setString(1, rutLimpio);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return new Cliente(
@@ -32,19 +36,54 @@ public class ClienteDAO {
     }
 
     public void insertar(Cliente cliente) throws SQLException {
+        if (cliente == null) {
+            throw new SQLException("El cliente no puede ser nulo.");
+        }
         String sql = "INSERT INTO CLIENTES (rut, nombre, telefono) VALUES (?, ?, ?)";
         try (Connection conn = ConexionBD.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, cliente.getRut());
-            ps.setString(2, cliente.getNombreCompleto());
-            ps.setString(3, cliente.getTelefono());
+            ps.setString(1, cliente.getRut().trim().toUpperCase());
+            ps.setString(2, cliente.getNombreCompleto().trim());
+            ps.setString(3, cliente.getTelefono().trim());
             ps.executeUpdate();
         }
     }
 
     public void insertarSiNoExiste(Cliente cliente) throws SQLException, ValidacionException {
+        if (cliente == null) {
+            throw new ValidacionException("El cliente no puede ser nulo.");
+        }
         if (buscarPorRut(cliente.getRut()) == null) {
             insertar(cliente);
+        }
+    }
+
+    public int actualizar(Cliente cliente) throws SQLException, ValidacionException {
+        if (cliente == null) {
+            throw new ValidacionException("El cliente no puede ser nulo.");
+        }
+        String sql = "UPDATE CLIENTES SET nombre = ?, telefono = ? WHERE UPPER(TRIM(rut)) = ?";
+        try (Connection conn = ConexionBD.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, cliente.getNombreCompleto().trim());
+            ps.setString(2, cliente.getTelefono().trim());
+            ps.setString(3, cliente.getRut().trim().toUpperCase());
+            return ps.executeUpdate();
+        }
+    }
+
+    public int eliminarSiSinEquipos(String rut) throws SQLException {
+        if (rut == null || rut.trim().isEmpty()) {
+            return 0;
+        }
+        String rutLimpio = rut.trim().toUpperCase();
+        String sql = "DELETE FROM CLIENTES c WHERE UPPER(TRIM(c.rut)) = ? "
+                + "AND NOT EXISTS (SELECT 1 FROM NOTEBOOKS n WHERE UPPER(TRIM(n.rut_cliente)) = UPPER(TRIM(c.rut))) "
+                + "AND NOT EXISTS (SELECT 1 FROM COMPUTADORES_ESCRITORIO ce WHERE UPPER(TRIM(ce.rut_cliente)) = UPPER(TRIM(c.rut)))";
+        try (Connection conn = ConexionBD.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, rutLimpio);
+            return ps.executeUpdate();
         }
     }
 

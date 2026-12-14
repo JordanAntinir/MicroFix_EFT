@@ -6,22 +6,20 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class ComputadorEscritorio extends EquipoComputo{
+public class ComputadorEscritorio extends EquipoComputo {
     public static final String GABINETE_MINI_ITX = "Mini-ITX";
-    public static final String GABINETE_MICRO_ATX= "Micro-ATX";
-    public static final String GABINETE_ATX_TORRE= "ATX Torre";
+    public static final String GABINETE_MICRO_ATX = "Micro-ATX";
+    public static final String GABINETE_ATX_TORRE = "ATX Torre";
 
     public static final List<String> FORMATOS_GABINETE = Collections.unmodifiableList(Arrays.asList(
             GABINETE_MINI_ITX,
             GABINETE_MICRO_ATX,
             GABINETE_ATX_TORRE
-
     ));
 
     private String formatoGabinete;
     private boolean refrigeracionLiquida;
     private boolean tarjetaGraficaDedicada;
-
 
     public ComputadorEscritorio(
             String codigoOrden,
@@ -33,8 +31,8 @@ public class ComputadorEscritorio extends EquipoComputo{
             String formatoGabinete,
             boolean refrigeracionLiquida,
             boolean tarjetaGraficaDedicada
-    )throws ValidacionException {
-        super(codigoOrden,marca,modelo,anioCompra,tipoServicio,cliente);
+    ) throws ValidacionException {
+        super(codigoOrden, marca, modelo, anioCompra, tipoServicio, cliente);
         setFormatoGabinete(formatoGabinete);
         this.refrigeracionLiquida = refrigeracionLiquida;
         this.tarjetaGraficaDedicada = tarjetaGraficaDedicada;
@@ -45,14 +43,26 @@ public class ComputadorEscritorio extends EquipoComputo{
     }
 
     public void setFormatoGabinete(String formatoGabinete) throws ValidacionException {
-        if(formatoGabinete == null || !formatoValido(formatoGabinete)){
-            throw new ValidacionException("Formato de gabinete invalido");
+        String formatoNormalizado = normalizarFormatoGabinete(formatoGabinete);
+        if (formatoNormalizado == null) {
+            throw new ValidacionException(
+                    "Formato de gabinete inválido. Valores permitidos: " + String.join(", ", FORMATOS_GABINETE) + "."
+            );
         }
-        this.formatoGabinete = formatoGabinete;
+        this.formatoGabinete = formatoNormalizado;
     }
 
-    private static boolean formatoValido(String formato) {
-        return FORMATOS_GABINETE.contains(formato);
+    private static String normalizarFormatoGabinete(String formato) {
+        if (formato == null) {
+            return null;
+        }
+        String limpio = formato.trim();
+        for (String valido : FORMATOS_GABINETE) {
+            if (valido.equalsIgnoreCase(limpio)) {
+                return valido;
+            }
+        }
+        return null;
     }
 
     public boolean isRefrigeracionLiquida() {

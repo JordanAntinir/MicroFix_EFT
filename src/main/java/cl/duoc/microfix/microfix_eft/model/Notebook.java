@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class Notebook extends EquipoComputo{
+public class Notebook extends EquipoComputo {
 
     public static final String BATERIA_OPTIMA = "Optima";
     public static final String BATERIA_DESGASTADA = "Desgastada";
@@ -63,10 +63,26 @@ public class Notebook extends EquipoComputo{
     }
 
     public void setEstadoBateria(String estadoBateria) throws ValidacionException {
-        if (estadoBateria == null || !ESTADOS_BATERIA.contains(estadoBateria)) {
-            throw new ValidacionException("Estado de batería no válido.");
+        String estadoNormalizado = normalizarEstadoBateria(estadoBateria);
+        if (estadoNormalizado == null) {
+            throw new ValidacionException(
+                    "Estado de batería no válido. Valores permitidos: " + String.join(", ", ESTADOS_BATERIA) + "."
+            );
         }
-        this.estadoBateria = estadoBateria;
+        this.estadoBateria = estadoNormalizado;
+    }
+
+    private static String normalizarEstadoBateria(String estado) {
+        if (estado == null) {
+            return null;
+        }
+        String limpio = estado.trim();
+        for (String valido : ESTADOS_BATERIA) {
+            if (valido.equalsIgnoreCase(limpio)) {
+                return valido;
+            }
+        }
+        return null;
     }
 
     @Override

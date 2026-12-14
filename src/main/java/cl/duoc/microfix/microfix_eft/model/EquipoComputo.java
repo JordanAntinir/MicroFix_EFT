@@ -2,6 +2,7 @@ package cl.duoc.microfix.microfix_eft.model;
 
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
 
+import java.time.Year;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -31,7 +32,9 @@ public abstract class EquipoComputo implements Garantizable {
             SERVICIO_REPARACION_HW
     ));
 
-    private String codigoOrden;
+    private static final int ANIO_MINIMO = 2010;
+
+    private final String codigoOrden;
     private String marca;
     private String modelo;
     private int anioCompra;
@@ -47,7 +50,7 @@ public abstract class EquipoComputo implements Garantizable {
             String tipoServicio,
             Cliente cliente
     ) throws ValidacionException {
-        setCodigoOrdenInicial(codigoOrden);
+        this.codigoOrden = validarYNormalizarCodigo(codigoOrden);
         setMarca(marca);
         setModelo(modelo);
         setAnioCompra(anioCompra);
@@ -56,11 +59,11 @@ public abstract class EquipoComputo implements Garantizable {
         setCliente(cliente);
     }
 
-    private void setCodigoOrdenInicial(String codigoOrden) throws ValidacionException {
+    private static String validarYNormalizarCodigo(String codigoOrden) throws ValidacionException {
         if (codigoOrden == null || !codigoOrden.trim().matches("^MF-\\d{4}$")) {
             throw new ValidacionException("El código de orden debe tener el formato MF-0000.");
         }
-        this.codigoOrden = codigoOrden.trim().toUpperCase();
+        return codigoOrden.trim().toUpperCase();
     }
 
     public String getCodigoOrden() {
@@ -94,8 +97,9 @@ public abstract class EquipoComputo implements Garantizable {
     }
 
     public void setAnioCompra(int anioCompra) throws ValidacionException {
-        if (anioCompra < 2010 || anioCompra > 2026) {
-            throw new ValidacionException("El año de compra debe estar entre 2010 y 2026.");
+        int anioActual = Year.now().getValue();
+        if (anioCompra < ANIO_MINIMO || anioCompra > anioActual) {
+            throw new ValidacionException("El año de compra debe estar entre " + ANIO_MINIMO + " y " + anioActual + ".");
         }
         this.anioCompra = anioCompra;
     }
@@ -105,10 +109,11 @@ public abstract class EquipoComputo implements Garantizable {
     }
 
     public void setTipoServicio(String tipoServicio) throws ValidacionException {
-        if (tipoServicio == null || !TIPOS_SERVICIO.contains(tipoServicio)) {
+        String normalizado = buscarCoincidencia(tipoServicio, TIPOS_SERVICIO);
+        if (normalizado == null) {
             throw new ValidacionException("Tipo de servicio no válido.");
         }
-        this.tipoServicio = tipoServicio;
+        this.tipoServicio = normalizado;
     }
 
     public String getEstado() {
@@ -116,10 +121,33 @@ public abstract class EquipoComputo implements Garantizable {
     }
 
     public void setEstado(String estado) throws ValidacionException {
-        if (estado == null || !ESTADOS_ORDENADOS.contains(estado)) {
+        String normalizado = buscarCoincidencia(estado, ESTADOS_ORDENADOS);
+        if (normalizado == null) {
             throw new ValidacionException("Estado no válido.");
         }
-        this.estado = estado;
+        this.estado = normalizado;
+    }
+
+    public String avanzarEstado() throws ValidacionException {
+        int indiceActual = ESTADOS_ORDENADOS.indexOf(this.estado);
+        if (indiceActual < 0 || indiceActual >= ESTADOS_ORDENADOS.size() - 1) {
+            throw new ValidacionException("La orden ya se encuentra en el estado final (" + ESTADO_ENTREGADO + ").");
+        }
+        this.estado = ESTADOS_ORDENADOS.get(indiceActual + 1);
+        return this.estado;
+    }
+
+    private static String buscarCoincidencia(String valor, List<String> opciones) {
+        if (valor == null) {
+            return null;
+        }
+        String limpio = valor.trim();
+        for (String opcion : opciones) {
+            if (opcion.equalsIgnoreCase(limpio)) {
+                return opcion;
+            }
+        }
+        return null;
     }
 
     public Cliente getCliente() {
@@ -136,4 +164,9 @@ public abstract class EquipoComputo implements Garantizable {
 
     public abstract int calcularCostoMantencion();
     public abstract String getTipoEquipo();
+
+    @Override
+    public String toString() {
+        return codigoOrden + " - " + marca + " " + modelo + " (" + estado + ")";
+    }
 }

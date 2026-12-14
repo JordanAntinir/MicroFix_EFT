@@ -5,10 +5,8 @@
 <?import javafx.scene.layout.*?>
 
 <!-- Vista principal de MicroFix en JavaFX.
-     Qué hace: organiza la ventana en un formulario izquierdo para registrar órdenes
-     y un panel derecho para filtrar, visualizar la tabla de equipos, avanzar estados y ver ingresos.
-     Cómo lo hace: usa un BorderPane raíz con cabecera superior, formulario en ScrollPane a la izquierda
-     y TableView con controles en el centro, enlazado a MicroFixController mediante fx:controller. -->
+     Muestra totales, filtros, tabla de órdenes y acciones de gestión
+     delegando el registro y edición a una ventana secundaria. -->
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.microfix.microfix_eft.controller.MicroFixController"
@@ -25,59 +23,11 @@
         </HBox>
     </top>
 
-    <!-- Panel izquierdo: Formulario de ingreso -->
-    <left>
-        <ScrollPane fitToWidth="true" prefWidth="360.0" style="-fx-background-color: transparent;">
-            <VBox spacing="10.0">
-                <padding>
-                    <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
-                </padding>
-
-                <Label text="1. Datos del Cliente" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-                <TextField fx:id="txtRut" promptText="RUT (ej: 12345678-9)" />
-                <TextField fx:id="txtNombreCliente" promptText="Nombre completo del cliente" />
-                <TextField fx:id="txtTelefono" promptText="Teléfono (9 dígitos, ej: 912345678)" />
-
-                <Separator />
-
-                <Label text="2. Datos del Equipo" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-                <ComboBox fx:id="cmbTipoEquipo" maxWidth="Infinity" promptText="Seleccione tipo de equipo" />
-                <TextField fx:id="txtCodigoOrden" promptText="Código de orden (ej: MF-0001)" />
-                <TextField fx:id="txtMarca" promptText="Marca (ej: Lenovo, ASUS)" />
-                <TextField fx:id="txtModelo" promptText="Modelo (ej: IdeaPad 3)" />
-                <TextField fx:id="txtAnioCompra" promptText="Año de compra (2010 - 2026)" />
-                <ComboBox fx:id="cmbTipoServicio" maxWidth="Infinity" promptText="Tipo de servicio" />
-
-                <!-- Contenedor específico para Notebook -->
-                <VBox fx:id="boxNotebook" spacing="8.0"
-                      style="-fx-background-color: #f1f5f9; -fx-padding: 10; -fx-background-radius: 6;">
-                    <Label text="Especificaciones Notebook" style="-fx-font-weight: bold;" />
-                    <TextField fx:id="txtPantalla" promptText="Pantalla en pulgadas (11.0 - 18.4)" />
-                    <ComboBox fx:id="cmbEstadoBateria" maxWidth="Infinity" promptText="Estado de batería" />
-                    <CheckBox fx:id="chkCargador" text="Incluye cargador original" />
-                </VBox>
-
-                <!-- Contenedor específico para Computador de Escritorio -->
-                <VBox fx:id="boxEscritorio" spacing="8.0" visible="false" managed="false"
-                      style="-fx-background-color: #f1f5f9; -fx-padding: 10; -fx-background-radius: 6;">
-                    <Label text="Especificaciones PC Escritorio" style="-fx-font-weight: bold;" />
-                    <ComboBox fx:id="cmbGabinete" maxWidth="Infinity" promptText="Formato de gabinete" />
-                    <CheckBox fx:id="chkRefrigLiquida" text="Tiene refrigeración líquida" />
-                    <CheckBox fx:id="chkGpuDedicada" text="Tiene tarjeta gráfica dedicada" />
-                </VBox>
-
-                <Button text="Registrar Orden" maxWidth="Infinity" onAction="#handleRegistrarOrden"
-                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;" />
-                <Button text="Limpiar Formulario" maxWidth="Infinity" onAction="#handleLimpiarFormulario" />
-            </VBox>
-        </ScrollPane>
-    </left>
-
     <!-- Panel central: Filtros, tabla y acciones -->
     <center>
         <VBox spacing="12.0">
             <padding>
-                <Insets top="15.0" right="15.0" bottom="15.0" left="5.0" />
+                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
             </padding>
 
             <!-- Barra de filtros -->
@@ -92,18 +42,24 @@
             <!-- Tabla de órdenes -->
             <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="85.0" />
-                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="135.0" />
-                    <TableColumn fx:id="colEquipo" text="Marca / Modelo" prefWidth="160.0" />
-                    <TableColumn fx:id="colCliente" text="Cliente (RUT)" prefWidth="170.0" />
-                    <TableColumn fx:id="colServicio" text="Servicio" prefWidth="150.0" />
-                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="130.0" />
-                    <TableColumn fx:id="colCosto" text="Costo ($)" prefWidth="95.0" />
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="90.0" />
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="145.0" />
+                    <TableColumn fx:id="colEquipo" text="Marca / Modelo" prefWidth="185.0" />
+                    <TableColumn fx:id="colCliente" text="Cliente (RUT)" prefWidth="195.0" />
+                    <TableColumn fx:id="colServicio" text="Servicio" prefWidth="165.0" />
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="135.0" />
+                    <TableColumn fx:id="colCosto" text="Costo ($)" prefWidth="105.0" />
                 </columns>
             </TableView>
 
-            <!-- Barra inferior de acciones sobre la fila seleccionada -->
-            <HBox spacing="12.0" alignment="CENTER_LEFT">
+            <!-- Barra inferior de acciones sobre la tabla y fila seleccionada -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="Nueva Orden" onAction="#handleNuevaOrden"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;" />
+                <Button text="Editar Seleccionado" onAction="#handleEditarEquipo"
+                        style="-fx-padding: 8 14;" />
+                <Button text="Eliminar Seleccionado" onAction="#handleEliminarEquipo"
+                        style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;" />
                 <Button text="Avanzar Estado Seleccionado" onAction="#handleAvanzarEstado"
                         style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;" />
                 <Button text="Ver Detalle de Garantía" onAction="#handleVerGarantia"
