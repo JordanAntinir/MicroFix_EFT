@@ -45,16 +45,18 @@
                 <VBox fx:id="boxNotebook" spacing="8.0" styleClass="type-card">
                     <Label text="Especificaciones Notebook" styleClass="subsection-title" />
                     <TextField fx:id="txtPantalla" promptText="Pantalla en pulgadas (11.0 - 18.4)" />
+                    <Label text="Estado de batería:" styleClass="field-label" />
                     <ComboBox fx:id="cmbEstadoBateria" maxWidth="Infinity" promptText="Estado de batería" />
-                    <CheckBox fx:id="chkCargador" text="Incluye cargador original" />
+                    <CheckBox fx:id="chkCargador" text="Incluye cargador original" wrapText="true" />
                 </VBox>
 
                 <!-- Panel específico para Computador de Escritorio -->
                 <VBox fx:id="boxEscritorio" spacing="8.0" visible="false" managed="false" styleClass="type-card">
                     <Label text="Especificaciones PC Escritorio" styleClass="subsection-title" />
+                    <Label text="Formato de gabinete:" styleClass="field-label" />
                     <ComboBox fx:id="cmbGabinete" maxWidth="Infinity" promptText="Formato de gabinete" />
-                    <CheckBox fx:id="chkRefrigLiquida" text="Tiene refrigeración líquida" />
-                    <CheckBox fx:id="chkGpuDedicada" text="Tiene tarjeta gráfica dedicada" />
+                    <CheckBox fx:id="chkRefrigLiquida" text="Tiene refrigeración líquida" wrapText="true" />
+                    <CheckBox fx:id="chkGpuDedicada" text="Tiene tarjeta gráfica dedicada" wrapText="true" />
                 </VBox>
 
                 <Separator />

@@ -55,6 +55,26 @@
     -fx-border-radius: 6;
 }
 
+.check-box {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 13px;
+}
+
+.check-box .text {
+    -fx-fill: #0f172a;
+}
+
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #0f172a;
+}
+
 .btn-primary {
     -fx-background-color: #2563eb;
     -fx-text-fill: #ffffff;
