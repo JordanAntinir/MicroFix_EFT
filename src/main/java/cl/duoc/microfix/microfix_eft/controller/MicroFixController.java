@@ -1,8 +1,5 @@
 package cl.duoc.microfix.microfix_eft.controller;
 
-import cl.duoc.microfix.microfix_eft.dao.ClienteDAO;
-import cl.duoc.microfix.microfix_eft.dao.ComputadorEscritorioDAO;
-import cl.duoc.microfix.microfix_eft.dao.NotebookDAO;
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
 import cl.duoc.microfix.microfix_eft.model.Cliente;
 import cl.duoc.microfix.microfix_eft.model.ComputadorEscritorio;
@@ -25,11 +22,9 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,9 +45,6 @@ public class MicroFixController {
     @FXML private Label lblTotalIngresos;
 
     private final GestorMicroFix gestor = new GestorMicroFix();
-    private final ClienteDAO clienteDAO = new ClienteDAO();
-    private final NotebookDAO notebookDAO = new NotebookDAO();
-    private final ComputadorEscritorioDAO escritorioDAO = new ComputadorEscritorioDAO();
     private final ObservableList<EquipoComputo> listaObservableEquipos = FXCollections.observableArrayList();
 
     @FXML
@@ -71,7 +63,6 @@ public class MicroFixController {
         }
         cmbFiltroEstado.setItems(FXCollections.observableArrayList(opcionesEstado));
         cmbFiltroEstado.setValue("Todos");
-
         cmbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", "Notebook", "ComputadorEscritorio"));
         cmbFiltroTipo.setValue("Todos");
     }
@@ -97,23 +88,12 @@ public class MicroFixController {
                 seguroTexto(data.getValue().getEstado())));
         colCosto.setCellValueFactory(data -> new SimpleStringProperty(
                 formatearPesos(data.getValue().calcularCostoMantencion())));
-
         tblEquipos.setItems(listaObservableEquipos);
     }
 
     private void cargarEquiposDesdeBD() {
         try {
-            List<EquipoComputo> desdeBD = new ArrayList<>();
-            desdeBD.addAll(notebookDAO.listarTodos());
-            desdeBD.addAll(escritorioDAO.listarTodos());
-            desdeBD.sort(Comparator.comparing(
-                    eq -> seguroTexto(eq.getCodigoOrden()),
-                    String.CASE_INSENSITIVE_ORDER));
-
-            gestor.limpiarTodo();
-            for (EquipoComputo eq : desdeBD) {
-                gestor.registrarEquipo(eq);
-            }
+            gestor.sincronizarDesdeBaseDatos();
             aplicarFiltrosYActualizarTotal();
         } catch (SQLException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
@@ -144,17 +124,12 @@ public class MicroFixController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/cl/duoc/microfix/microfix_eft/view/formulario_equipo.fxml"));
             Parent root = loader.load();
-
             FormularioEquipoController controller = loader.getController();
             controller.inicializarDatos(
                     gestor,
-                    clienteDAO,
-                    notebookDAO,
-                    escritorioDAO,
                     equipoEnEdicion,
                     this::cargarEquiposDesdeBD
             );
-
             Stage stage = new Stage();
             stage.setTitle(equipoEnEdicion == null
                     ? "Nueva Orden"
@@ -185,24 +160,21 @@ public class MicroFixController {
         confirmacion.setHeaderText(null);
         confirmacion.setContentText("¿Desea eliminar la orden " + seguroTexto(seleccionado.getCodigoOrden())
                 + " (" + seguroTexto(seleccionado.getMarca()) + " " + seguroTexto(seleccionado.getModelo()) + ") de Oracle Cloud?");
-
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
             return;
         }
 
         try {
-            if (seleccionado instanceof Notebook) {
-                notebookDAO.eliminarPorCodigo(seleccionado.getCodigoOrden());
-            } else if (seleccionado instanceof ComputadorEscritorio) {
-                escritorioDAO.eliminarPorCodigo(seleccionado.getCodigoOrden());
-            }
-            cargarEquiposDesdeBD();
+            gestor.eliminarEquipoPersistido(seleccionado);
+            aplicarFiltrosYActualizarTotal();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Orden Eliminada",
                     "La orden " + seguroTexto(seleccionado.getCodigoOrden()) + " fue eliminada correctamente.");
         } catch (SQLException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
                     "No se pudo eliminar la orden en Oracle Cloud: " + e.getMessage());
+        } catch (ValidacionException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Validación", e.getMessage());
         }
     }
 
@@ -216,12 +188,7 @@ public class MicroFixController {
         }
 
         try {
-            String nuevoEstado = gestor.avanzarEstadoEquipo(seleccionado.getCodigoOrden());
-            if (seleccionado instanceof Notebook) {
-                notebookDAO.actualizarEstado(seleccionado.getCodigoOrden(), nuevoEstado);
-            } else if (seleccionado instanceof ComputadorEscritorio) {
-                escritorioDAO.actualizarEstado(seleccionado.getCodigoOrden(), nuevoEstado);
-            }
+            String nuevoEstado = gestor.avanzarEstadoPersistido(seleccionado.getCodigoOrden());
             aplicarFiltrosYActualizarTotal();
             tblEquipos.refresh();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Estado Actualizado",
@@ -243,7 +210,6 @@ public class MicroFixController {
                     "Seleccione una orden en la tabla para consultar su garantía.");
             return;
         }
-
         mostrarAlerta(Alert.AlertType.INFORMATION, "Detalle de Garantía - " + seguroTexto(seleccionado.getCodigoOrden()),
                 seleccionado.generarDetalleGarantia()
                         + "\nCosto total del servicio: " + formatearPesos(seleccionado.calcularCostoMantencion()));
@@ -296,7 +262,6 @@ public class MicroFixController {
         }
 
         listaObservableEquipos.setAll(resultadoFinal);
-
         double totalVisible = resultadoFinal.stream()
                 .mapToDouble(EquipoComputo::calcularCostoMantencion)
                 .sum();
