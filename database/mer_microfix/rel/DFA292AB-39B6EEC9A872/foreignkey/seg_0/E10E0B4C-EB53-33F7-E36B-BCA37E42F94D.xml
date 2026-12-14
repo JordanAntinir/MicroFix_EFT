@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="E10E0B4C-EB53-33F7-E36B-BCA37E42F94D" containerWithKeyObject="1F27195A-CA01-3C22-B92D-57EE4530517C" localFKIndex="AAACA2BB-167B-E580-C9B6-FF9D8EAACBF3" name="fk_escritorio_cliente">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>3749DB4E-F5E9-5EC5-B9C1-5B53549F0C51</importedID>
+<referredTableLongName>CLIENTES</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>43F5BC02-F3B3-3DC3-D51E-E1A650762E7A</referredTableID>
+<keyObject>63A742EC-B9F7-407B-F6F4-5B78E3ADFA9E</keyObject>
+<referredKeyID>63A742EC-B9F7-407B-F6F4-5B78E3ADFA9E</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>rut</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_escritorio_cliente" directorySegmentName="seg_0" id="BE871DBA-8DC5-EBAB-1125-AB15F49A7DA3">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>E10E0B4C-EB53-33F7-E36B-BCA37E42F94D</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<sourcePk>C98926C7-79E5-F8C0-61C4-9BF2327037E8</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>3E947BDA-8858-B811-9405-5A9687666133</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>871A7380-3CE1-EF7A-8125-22B14D6ACA42</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

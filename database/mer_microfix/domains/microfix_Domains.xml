@@ -1,0 +1,104 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<DomainFile class="oracle.dbtools.crest.model.design.DomainFileWrapper" fileName="microfix_Domains">
+<domains>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_4_0_0" id="1AD6ACEC-0482-5960-9D68-AA954F52D7A6">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_4_1_0" id="44924015-64E5-6D11-6F85-04A56FFBC047">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_120" id="59A9FDE8-B3EC-10A6-183D-EBE43B654B30">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>120</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_30" id="6A65A281-AE9E-F57E-BE77-FF4C91848382">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>30</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_80" id="7E696AA9-636D-E7A3-658B-9723DF092764">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>80</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_40" id="B5C1A5DF-C7C0-FA03-40A4-F1939E89FD33">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>40</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="NUMERIC_1_0_0" id="E70B7885-3BBA-E905-198F-DB1A39D6585B">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>1</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT019</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_60" id="EB2F8FBE-6F66-143D-CBE5-ADE93F4E36AF">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>60</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_20" id="FC535D94-18D0-0069-77E7-BE9C951A7E73">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>20</dataTypeSize>
+<fileName>microfix_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+</domains>
+</DomainFile>

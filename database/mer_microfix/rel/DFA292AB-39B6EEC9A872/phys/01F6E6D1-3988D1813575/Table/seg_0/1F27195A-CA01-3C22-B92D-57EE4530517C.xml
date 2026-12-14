@@ -1,0 +1,94 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="COMPUTADORES_ESCRITORIO" directorySegmentName="seg_0" id="1F27195A-CA01-3C22-B92D-57EE4530517C">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="estado" id="127CE2B7-851E-854D-DC7E-D57DBAD2248C">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tipo_servicio" id="33A6EED6-2C1A-4DE3-14FB-A91737A2C618">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="anio_compra" id="3EE65436-E869-ED00-482C-A250ACB39400">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="marca" id="3F5AA66A-4F5B-4785-D0FF-9F45875579BF">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="formato_gabinete" id="6191A5D8-4B07-DF92-3156-8D970E0242F9">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="codigo_orden" id="932A0493-7C70-F6FA-205F-ED8CD3BC3331">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="refrigeracion_liquida" id="981AB03A-3B72-EA0C-B8CB-5E0D73D92116">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<defaultValue>0</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="rut_cliente" id="999212F9-CB4C-74D2-8C21-0AF2BD3776F6">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="modelo" id="A70A38D3-4F47-0404-5AF1-E4ACB5EF354B">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tarjeta_grafica_dedicada" id="B04C65F1-3DB6-778D-AA97-0C972CB843D1">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<defaultValue>0</defaultValue>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_escritorio_cliente" id="AAACA2BB-167B-E580-C9B6-FF9D8EAACBF3">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="COMPUTADORES_ESCRITORIO_PK" id="EDA191B7-DF23-4197-D292-DF349247C0D5">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="chk_escritorio_rl" id="055AAEAA-E8EE-061D-6605-5968461D4530">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+<TableCheckConstraint name="chk_escritorio_gpu" id="1F1D3005-4E6C-D3BE-B07E-55E1BB428DF3">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+</tableCheckConstraints>
+</TableProxyOraclev20c>

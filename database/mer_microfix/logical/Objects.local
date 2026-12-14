@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<oracle.dbtools.crest.model.design.logical.LogicalDesign>
+   <object objectType="Entity" objectID="3E947BDA-8858-B811-9405-5A9687666133" name="CLIENTES" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="26EB541F-78D4-F4DF-0A44-C40DBE05BFB6" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Entity" objectID="871A7380-3CE1-EF7A-8125-22B14D6ACA42" name="COMPUTADORES ESCRITORIO" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="26EB541F-78D4-F4DF-0A44-C40DBE05BFB6" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Entity" objectID="3E472EC6-0110-18BD-9273-7E9AAB4672E7" name="NOTEBOOKS" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Entity" propertyParentId="26EB541F-78D4-F4DF-0A44-C40DBE05BFB6" propertySourceId="" propertyTargetId=""/>
+   <object objectType="Relation" objectID="BE871DBA-8DC5-EBAB-1125-AB15F49A7DA3" name="fk_escritorio_cliente" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Relation" propertyParentId="26EB541F-78D4-F4DF-0A44-C40DBE05BFB6" propertySourceId="3E947BDA-8858-B811-9405-5A9687666133" propertyTargetId="871A7380-3CE1-EF7A-8125-22B14D6ACA42"/>
+   <object objectType="Relation" objectID="6C266241-B870-26F4-DAC2-DF8796EB48C9" name="fk_notebooks_cliente" seqName="seg_0" propertyClassName="oracle.dbtools.crest.model.design.logical.Relation" propertyParentId="26EB541F-78D4-F4DF-0A44-C40DBE05BFB6" propertySourceId="3E947BDA-8858-B811-9405-5A9687666133" propertyTargetId="3E472EC6-0110-18BD-9273-7E9AAB4672E7"/>
+</oracle.dbtools.crest.model.design.logical.LogicalDesign>

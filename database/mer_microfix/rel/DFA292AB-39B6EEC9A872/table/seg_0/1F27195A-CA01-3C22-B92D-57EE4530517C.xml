@@ -1,0 +1,181 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="1F27195A-CA01-3C22-B92D-57EE4530517C" name="COMPUTADORES_ESCRITORIO">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>F593D17F-0BE9-D5EF-C571-9F446182B671</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="codigo_orden" id="932A0493-7C70-F6FA-205F-ED8CD3BC3331">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>080E022E-260E-7137-F1E4-7343642C32DB</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>6A65A281-AE9E-F57E-BE77-FF4C91848382</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="marca" id="3F5AA66A-4F5B-4785-D0FF-9F45875579BF">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>F2A34999-56BC-3A6A-677B-A7CBD1256566</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>EB2F8FBE-6F66-143D-CBE5-ADE93F4E36AF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="modelo" id="A70A38D3-4F47-0404-5AF1-E4ACB5EF354B">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>252C9222-60BD-B1AD-A196-D369F949AD33</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>7E696AA9-636D-E7A3-658B-9723DF092764</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="anio_compra" id="3EE65436-E869-ED00-482C-A250ACB39400">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>94DA7390-33D1-B964-0E8A-7D01EF129AAF</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>1AD6ACEC-0482-5960-9D68-AA954F52D7A6</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_servicio" id="33A6EED6-2C1A-4DE3-14FB-A91737A2C618">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>1E81078A-51E0-05ED-60E3-790C340CD2E8</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>EB2F8FBE-6F66-143D-CBE5-ADE93F4E36AF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="127CE2B7-851E-854D-DC7E-D57DBAD2248C">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>65E9DF38-329D-4333-945E-77F501CF9484</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B5C1A5DF-C7C0-FA03-40A4-F1939E89FD33</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="formato_gabinete" id="6191A5D8-4B07-DF92-3156-8D970E0242F9">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>5D9AAD87-64CF-A439-231B-15976A796616</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B5C1A5DF-C7C0-FA03-40A4-F1939E89FD33</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="refrigeracion_liquida" id="981AB03A-3B72-EA0C-B8CB-5E0D73D92116">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>25187F89-BA0C-071D-2F2E-E19ADF473E83</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>E70B7885-3BBA-E905-198F-DB1A39D6585B</domain>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tarjeta_grafica_dedicada" id="B04C65F1-3DB6-778D-AA97-0C972CB843D1">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>1E914ECA-ED8F-524D-5932-6A80D632524D</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>E70B7885-3BBA-E905-198F-DB1A39D6585B</domain>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="rut_cliente" id="999212F9-CB4C-74D2-8C21-0AF2BD3776F6">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>8C1E1F14-FB4B-FF37-6786-EF13DA3A489B</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>FC535D94-18D0-0069-77E7-BE9C951A7E73</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="E10E0B4C-EB53-33F7-E36B-BCA37E42F94D" referredColumn="E3549C74-AE17-2985-0AD0-E91846AA7BED"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="EDA191B7-DF23-4197-D292-DF349247C0D5" name="COMPUTADORES_ESCRITORIO_PK">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>C5EA2F8F-2EF1-8443-363E-7CB559A7B8E2</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="932A0493-7C70-F6FA-205F-ED8CD3BC3331"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="AAACA2BB-167B-E580-C9B6-FF9D8EAACBF3" name="fk_escritorio_cliente">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="999212F9-CB4C-74D2-8C21-0AF2BD3776F6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="chk_escritorio_rl" directorySegmentName="seg_0" id="055AAEAA-E8EE-061D-6605-5968461D4530">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>3558F3A3-0176-803E-06A3-57116962E0CA</importedID>
+<rule><![CDATA[refrigeracion_liquida IN (0, 1)]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="chk_escritorio_gpu" directorySegmentName="seg_0" id="1F1D3005-4E6C-D3BE-B07E-55E1BB428DF3">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>B428E01F-C323-D0C6-4EA2-A3300AEE10DB</importedID>
+<rule><![CDATA[tarjeta_grafica_dedicada IN (0, 1)]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

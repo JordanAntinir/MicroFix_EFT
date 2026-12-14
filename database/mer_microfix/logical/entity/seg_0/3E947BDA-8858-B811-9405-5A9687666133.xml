@@ -1,0 +1,74 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="3E947BDA-8858-B811-9405-5A9687666133" name="CLIENTES">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>43F5BC02-F3B3-3DC3-D51E-E1A650762E7A</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="rut" id="DCC0493B-BF63-3E7F-91D2-73100C66F6AE">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>E3549C74-AE17-2985-0AD0-E91846AA7BED</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>FC535D94-18D0-0069-77E7-BE9C951A7E73</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="2525EE07-13AE-924E-C13F-C1C218A4FA2E">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>D7906109-5CF3-01C5-252E-67EAEDEF3DEE</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>59A9FDE8-B3EC-10A6-183D-EBE43B654B30</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="telefono" id="49DE2F29-3541-D2D9-F7C2-CDC6206932BF">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>E325D62E-D4D5-1571-E216-AB16E2FE7BAB</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>FC535D94-18D0-0069-77E7-BE9C951A7E73</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="C98926C7-79E5-F8C0-61C4-9BF2327037E8" name="CLIENTES PK">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>63A742EC-B9F7-407B-F6F4-5B78E3ADFA9E</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>DCC0493B-BF63-3E7F-91D2-73100C66F6AE</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

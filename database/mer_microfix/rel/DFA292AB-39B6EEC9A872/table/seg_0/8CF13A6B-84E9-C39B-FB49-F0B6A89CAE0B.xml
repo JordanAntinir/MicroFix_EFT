@@ -1,0 +1,172 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="8CF13A6B-84E9-C39B-FB49-F0B6A89CAE0B" name="NOTEBOOKS">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>7AC7F4C0-6C85-AFBC-2FB4-503824F28EAF</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="codigo_orden" id="955C45D8-9B43-9D48-DBB2-B9E9B46CF8B2">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>31D9CB08-1314-90CE-16CA-E80D1570B963</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>6A65A281-AE9E-F57E-BE77-FF4C91848382</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="marca" id="3BDC5962-3431-62A2-773B-FE94A243EA3A">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>833D60A0-A048-7229-11A0-BF58394C872F</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>EB2F8FBE-6F66-143D-CBE5-ADE93F4E36AF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="modelo" id="A8FBD4C8-8F76-A2C5-634C-B759A4B1A9AF">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>813939A9-2C23-1B72-F321-9ACD56BBA15B</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>7E696AA9-636D-E7A3-658B-9723DF092764</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="anio_compra" id="1D029372-0A27-C6EC-62FE-70D0EBD628A4">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>9654A4D3-06C0-08DD-7652-BEFB137292AE</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>1AD6ACEC-0482-5960-9D68-AA954F52D7A6</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_servicio" id="5940C7AD-307F-5F04-72EB-DAFEA5264488">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>5FC1289F-2A62-33F8-2457-F2B469FE0589</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>EB2F8FBE-6F66-143D-CBE5-ADE93F4E36AF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="A12EB0E1-BF9C-03D0-9F0D-AE1948593454">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>14C7D50B-B56C-E119-2BAD-A2EAE6235F1A</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B5C1A5DF-C7C0-FA03-40A4-F1939E89FD33</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="pulgadas" id="96155C68-5AF5-F8AB-CDED-D43C0849B59A">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>E3F93CB8-B85F-C776-6637-EB3A48F2E340</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>44924015-64E5-6D11-6F85-04A56FFBC047</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado_bateria" id="B6039755-C761-FDFE-A8FD-9F2892EB881A">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>E08116FF-C44D-1FCE-7016-D845D0FDB407</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B5C1A5DF-C7C0-FA03-40A4-F1939E89FD33</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="cargador_original" id="9EBAE992-771C-5B1B-86A3-2102C07F6F5E">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>63E91B36-FD91-A50D-096C-CBB5014D9CE0</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>E70B7885-3BBA-E905-198F-DB1A39D6585B</domain>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="rut_cliente" id="5D6D08B9-92F0-0FD8-5940-2CCD63737F8D">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>8D8C5EB0-9283-D748-7DEC-B83F94444C42</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>FC535D94-18D0-0069-77E7-BE9C951A7E73</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="332D827D-3796-D45A-2F13-4F5F28C85F38" referredColumn="E3549C74-AE17-2985-0AD0-E91846AA7BED"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A7648EEE-FCDE-86D2-106F-8AB29C4E9088" name="NOTEBOOKS_PK">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>543B0C54-1C0C-FB75-3795-FC2CF3438439</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="955C45D8-9B43-9D48-DBB2-B9E9B46CF8B2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D9673BBA-0A50-A36A-6FCB-61B1904EC477" name="fk_notebooks_cliente">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5D6D08B9-92F0-0FD8-5940-2CCD63737F8D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="chk_notebooks_cargador" directorySegmentName="seg_0" id="7AC00692-617A-5D72-E041-0206F23BFCE1">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>0F1E24CD-5F56-6B6C-8977-0BBC874BD9CF</importedID>
+<rule><![CDATA[cargador_original IN (0, 1)]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

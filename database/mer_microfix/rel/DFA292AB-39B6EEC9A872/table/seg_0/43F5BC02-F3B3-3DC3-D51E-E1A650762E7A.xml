@@ -1,0 +1,64 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="43F5BC02-F3B3-3DC3-D51E-E1A650762E7A" name="CLIENTES">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>A7FF13F1-F5F6-22B4-6FCF-9CE99CBE3D82</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="rut" id="E3549C74-AE17-2985-0AD0-E91846AA7BED">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>86B9854D-2B8D-E3BD-748D-1F77A8F7DB82</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>FC535D94-18D0-0069-77E7-BE9C951A7E73</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre" id="D7906109-5CF3-01C5-252E-67EAEDEF3DEE">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>7DBA4E60-3EFA-AEFF-422C-5561D1D7E86E</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>59A9FDE8-B3EC-10A6-183D-EBE43B654B30</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefono" id="E325D62E-D4D5-1571-E216-AB16E2FE7BAB">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>45257FA3-00CE-89ED-4FA2-A06E0A85093E</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>FC535D94-18D0-0069-77E7-BE9C951A7E73</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="63A742EC-B9F7-407B-F6F4-5B78E3ADFA9E" name="CLIENTES_PK">
+<sourceDDLFile>microfix.sql</sourceDDLFile>
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:31:04 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<importedID>2B4FE597-4FF8-B05D-C083-CD23DCF6AFDB</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E3549C74-AE17-2985-0AD0-E91846AA7BED"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

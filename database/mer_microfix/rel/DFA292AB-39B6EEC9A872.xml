@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<relationalModel class="oracle.dbtools.crest.model.design.relational.RelationalDesign" name="Relational_1" id="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" mainViewID="3AF48BDB-61B6-9F44-C873-241BE4634CE1">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:23:01 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+<selectedRDBMSSite>01F6E6D1-21D0-CFBD-ABDD-3988D1813575</selectedRDBMSSite>
+<importDDLFileStamps>
+<importDDLFileStamp class="oracle.dbtools.crest.imports.DDLFileStamp">
+<fileName>microfix.sql</fileName>
+<pathName>/Users/jordan/Desktop/Duoc/POO/MicroFix_EFT/database</pathName>
+<dbType>17</dbType>
+</importDDLFileStamp>
+</importDDLFileStamps>
+</relationalModel>

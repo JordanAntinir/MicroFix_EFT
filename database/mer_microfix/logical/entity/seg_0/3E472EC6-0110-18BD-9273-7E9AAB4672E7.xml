@@ -1,0 +1,167 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="3E472EC6-0110-18BD-9273-7E9AAB4672E7" name="NOTEBOOKS">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>8CF13A6B-84E9-C39B-FB49-F0B6A89CAE0B</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="codigo orden" id="49A723B2-6CA3-2406-E63E-F1C11E4CC8FC">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>955C45D8-9B43-9D48-DBB2-B9E9B46CF8B2</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>6A65A281-AE9E-F57E-BE77-FF4C91848382</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="marca" id="746018A7-DC93-14E4-5B9D-D8DB810E3D71">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>3BDC5962-3431-62A2-773B-FE94A243EA3A</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>EB2F8FBE-6F66-143D-CBE5-ADE93F4E36AF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="modelo" id="5CB32BE4-3DC7-1AC2-A411-24E170281919">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>A8FBD4C8-8F76-A2C5-634C-B759A4B1A9AF</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>7E696AA9-636D-E7A3-658B-9723DF092764</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="anio compra" id="0D081CB2-009E-2A8C-681B-9A80369B7E12">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>1D029372-0A27-C6EC-62FE-70D0EBD628A4</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>1AD6ACEC-0482-5960-9D68-AA954F52D7A6</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo servicio" id="65A23F09-10A3-BE8D-2A66-39285C2E5C42">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>5940C7AD-307F-5F04-72EB-DAFEA5264488</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>EB2F8FBE-6F66-143D-CBE5-ADE93F4E36AF</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado" id="BDB92AD3-3A53-D803-82C2-92A5967A4275">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>A12EB0E1-BF9C-03D0-9F0D-AE1948593454</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B5C1A5DF-C7C0-FA03-40A4-F1939E89FD33</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="pulgadas" id="57666B10-99E4-A008-0E96-9C3715DA0CC3">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>96155C68-5AF5-F8AB-CDED-D43C0849B59A</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>44924015-64E5-6D11-6F85-04A56FFBC047</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado bateria" id="30F16A47-AED9-5A4F-4114-263A89C90EAA">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>B6039755-C761-FDFE-A8FD-9F2892EB881A</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>B5C1A5DF-C7C0-FA03-40A4-F1939E89FD33</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cargador original" id="63A826D0-23A4-4137-5570-3713735675BC">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>9EBAE992-771C-5B1B-86A3-2102C07F6F5E</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>E70B7885-3BBA-E905-198F-DB1A39D6585B</domain>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="rut cliente" id="60DA4D5D-8F3C-9A2C-1186-E8D5A15B136E">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>6C266241-B870-26F4-DAC2-DF8796EB48C9</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<referedAttribute>DCC0493B-BF63-3E7F-91D2-73100C66F6AE</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>FC535D94-18D0-0069-77E7-BE9C951A7E73</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="EDA99D83-318B-E4B1-600A-BBB5871C90B4" name="NOTEBOOKS PK">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:37:24 UTC</createdTime>
+<generatorID>A7648EEE-FCDE-86D2-106F-8AB29C4E9088</generatorID>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<engineerTo>
+<item key="DFA292AB-6DDB-C33E-0B48-39B6EEC9A872" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>49A723B2-6CA3-2406-E63E-F1C11E4CC8FC</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="mer_microfix" id="6FDB118B-22C9-F5E8-D9B4-EA672D51C3C8" version="3.5">
+<createdBy>jordan</createdBy>
+<createdTime>2026-12-14 19:23:00 UTC</createdTime>
+<ownerDesignName>mer_microfix</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>6FDB118B-22C9-F5E8-D9B4-EA672D51C3C8</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="FF3A1629-9466-F8D7-571B-60F9B5510FF8">
+<designStoragePath>/microfix</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>
