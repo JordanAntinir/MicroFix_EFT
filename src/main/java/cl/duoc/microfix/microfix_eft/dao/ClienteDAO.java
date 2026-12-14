@@ -3,7 +3,6 @@ package cl.duoc.microfix.microfix_eft.dao;
 import cl.duoc.microfix.microfix_eft.conexion.ConexionBD;
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
 import cl.duoc.microfix.microfix_eft.model.Cliente;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -11,8 +10,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClienteDAO {
+public class ClienteDAO implements IClienteDAO {
 
+    @Override
     public Cliente buscarPorRut(String rut) throws SQLException, ValidacionException {
         if (rut == null || rut.trim().isEmpty()) {
             return null;
@@ -35,6 +35,7 @@ public class ClienteDAO {
         }
     }
 
+    @Override
     public void insertar(Cliente cliente) throws SQLException {
         if (cliente == null) {
             throw new SQLException("El cliente no puede ser nulo.");
@@ -49,6 +50,7 @@ public class ClienteDAO {
         }
     }
 
+    @Override
     public void insertarSiNoExiste(Cliente cliente) throws SQLException, ValidacionException {
         if (cliente == null) {
             throw new ValidacionException("El cliente no puede ser nulo.");
@@ -58,6 +60,7 @@ public class ClienteDAO {
         }
     }
 
+    @Override
     public int actualizar(Cliente cliente) throws SQLException, ValidacionException {
         if (cliente == null) {
             throw new ValidacionException("El cliente no puede ser nulo.");
@@ -72,6 +75,7 @@ public class ClienteDAO {
         }
     }
 
+    @Override
     public int eliminarSiSinEquipos(String rut) throws SQLException {
         if (rut == null || rut.trim().isEmpty()) {
             return 0;
@@ -87,6 +91,7 @@ public class ClienteDAO {
         }
     }
 
+    @Override
     public List<Cliente> listarTodos() throws SQLException, ValidacionException {
         String sql = "SELECT rut, nombre, telefono FROM CLIENTES ORDER BY nombre";
         List<Cliente> lista = new ArrayList<>();

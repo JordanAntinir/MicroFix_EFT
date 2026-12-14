@@ -4,7 +4,6 @@ import cl.duoc.microfix.microfix_eft.conexion.ConexionBD;
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
 import cl.duoc.microfix.microfix_eft.model.Cliente;
 import cl.duoc.microfix.microfix_eft.model.Notebook;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,8 +11,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class NotebookDAO {
+public class NotebookDAO implements INotebookDAO {
 
+    @Override
     public void insertar(Notebook notebook) throws SQLException {
         if (notebook == null) {
             throw new SQLException("El notebook no puede ser nulo.");
@@ -21,7 +21,6 @@ public class NotebookDAO {
         if (notebook.getCliente() == null) {
             throw new SQLException("El notebook debe tener un cliente asociado.");
         }
-
         String sql = "INSERT INTO NOTEBOOKS (" +
                 "codigo_orden, marca, modelo, anio_compra, tipo_servicio, estado, " +
                 "pulgadas, estado_bateria, cargador_original, rut_cliente" +
@@ -42,6 +41,7 @@ public class NotebookDAO {
         }
     }
 
+    @Override
     public List<Notebook> listarTodos() throws SQLException, ValidacionException {
         String sql = "SELECT n.codigo_orden, n.marca, n.modelo, n.anio_compra, n.tipo_servicio, " +
                 "n.estado, n.pulgadas, n.estado_bateria, n.cargador_original, " +
@@ -77,6 +77,7 @@ public class NotebookDAO {
         return lista;
     }
 
+    @Override
     public void actualizarEstado(String codigoOrden, String nuevoEstado) throws SQLException {
         if (codigoOrden == null || codigoOrden.trim().isEmpty()) {
             throw new SQLException("El código de orden es obligatorio para actualizar el estado.");
@@ -84,7 +85,6 @@ public class NotebookDAO {
         if (nuevoEstado == null || nuevoEstado.trim().isEmpty()) {
             throw new SQLException("El nuevo estado es obligatorio.");
         }
-
         String codigoLimpio = codigoOrden.trim().toUpperCase();
         String estadoLimpio = nuevoEstado.trim();
         String sql = "UPDATE NOTEBOOKS SET estado = ? WHERE UPPER(TRIM(codigo_orden)) = ?";
@@ -99,6 +99,7 @@ public class NotebookDAO {
         }
     }
 
+    @Override
     public void actualizar(Notebook notebook) throws SQLException {
         if (notebook == null) {
             throw new SQLException("El notebook no puede ser nulo.");
@@ -106,7 +107,6 @@ public class NotebookDAO {
         if (notebook.getCliente() == null) {
             throw new SQLException("El notebook debe tener un cliente asociado.");
         }
-
         String codigoLimpio = notebook.getCodigoOrden().trim().toUpperCase();
         String sql = "UPDATE NOTEBOOKS SET " +
                 "marca = ?, modelo = ?, anio_compra = ?, tipo_servicio = ?, estado = ?, " +
@@ -131,11 +131,11 @@ public class NotebookDAO {
         }
     }
 
+    @Override
     public void eliminarPorCodigo(String codigoOrden) throws SQLException {
         if (codigoOrden == null || codigoOrden.trim().isEmpty()) {
             throw new SQLException("El código de orden es obligatorio para eliminar el registro.");
         }
-
         String codigoLimpio = codigoOrden.trim().toUpperCase();
         String sql = "DELETE FROM NOTEBOOKS WHERE UPPER(TRIM(codigo_orden)) = ?";
         try (Connection conn = ConexionBD.conectar();
