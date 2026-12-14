@@ -92,6 +92,7 @@ public class FormularioEquipoController {
         } else {
             lblTituloFormulario.setText("Nueva Orden de Servicio");
             btnGuardar.setText("Registrar Orden");
+            btnLimpiar.setDisable(false);
             txtCodigoOrden.setDisable(false);
             cmbTipoEquipo.setDisable(false);
         }
@@ -143,10 +144,9 @@ public class FormularioEquipoController {
     @FXML
     private void handleGuardarOrden() {
         try {
+            validarCamposObligatorios();
+
             String anioTexto = textoSeguro(txtAnioCompra);
-            if (anioTexto.isEmpty()) {
-                throw new ValidacionException("El año de compra es obligatorio.");
-            }
             int anio = Integer.parseInt(anioTexto);
 
             Cliente clienteForm = new Cliente(
@@ -172,10 +172,22 @@ public class FormularioEquipoController {
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Validación", e.getMessage());
         } catch (SQLException e) {
-            if (onGuardarExitoso != null) {
-                onGuardarExitoso.run();
-            }
             mostrarAlerta(Alert.AlertType.ERROR, "Error en Oracle Cloud", e.getMessage());
+        }
+    }
+
+    private void validarCamposObligatorios() throws ValidacionException {
+        if (textoSeguro(txtRut).isEmpty() || textoSeguro(txtNombreCliente).isEmpty()) {
+            throw new ValidacionException("El RUT y el nombre del cliente son obligatorios.");
+        }
+        if (equipoEnEdicion == null && textoSeguro(txtCodigoOrden).isEmpty()) {
+            throw new ValidacionException("El código de orden es obligatorio.");
+        }
+        if (textoSeguro(txtMarca).isEmpty() || textoSeguro(txtModelo).isEmpty()) {
+            throw new ValidacionException("La marca y el modelo del equipo son obligatorios.");
+        }
+        if (textoSeguro(txtAnioCompra).isEmpty()) {
+            throw new ValidacionException("El año de compra es obligatorio.");
         }
     }
 
@@ -214,13 +226,21 @@ public class FormularioEquipoController {
             );
         }
 
-        gestor.registrarEquipo(nuevoEquipo);
+        if (gestor != null) {
+            gestor.validarEquipo(nuevoEquipo);
+        }
 
-        clienteDAO.insertarSiNoExiste(clienteForm);
-        if (nuevoEquipo instanceof Notebook nb) {
+        if (clienteDAO != null) {
+            clienteDAO.insertarSiNoExiste(clienteForm);
+        }
+        if (nuevoEquipo instanceof Notebook nb && notebookDAO != null) {
             notebookDAO.insertar(nb);
-        } else if (nuevoEquipo instanceof ComputadorEscritorio pc) {
+        } else if (nuevoEquipo instanceof ComputadorEscritorio pc && escritorioDAO != null) {
             escritorioDAO.insertar(pc);
+        }
+
+        if (gestor != null) {
+            gestor.registrarEquipo(nuevoEquipo);
         }
     }
 
@@ -241,18 +261,32 @@ public class FormularioEquipoController {
             nb.setEstadoBateria(cmbEstadoBateria.getValue());
             nb.setIncluyeCargador(chkCargador.isSelected());
 
-            clienteDAO.insertarSiNoExiste(clienteForm);
-            clienteDAO.actualizar(clienteForm);
-            notebookDAO.actualizar(nb);
+            if (gestor != null) {
+                gestor.validarEquipo(nb);
+            }
+            if (clienteDAO != null) {
+                clienteDAO.insertarSiNoExiste(clienteForm);
+                clienteDAO.actualizar(clienteForm);
+            }
+            if (notebookDAO != null) {
+                notebookDAO.actualizar(nb);
+            }
 
         } else if (equipoEnEdicion instanceof ComputadorEscritorio pc) {
             pc.setFormatoGabinete(cmbGabinete.getValue());
             pc.setRefrigeracionLiquida(chkRefrigLiquida.isSelected());
             pc.setTarjetaGraficaDedicada(chkGpuDedicada.isSelected());
 
-            clienteDAO.insertarSiNoExiste(clienteForm);
-            clienteDAO.actualizar(clienteForm);
-            escritorioDAO.actualizar(pc);
+            if (gestor != null) {
+                gestor.validarEquipo(pc);
+            }
+            if (clienteDAO != null) {
+                clienteDAO.insertarSiNoExiste(clienteForm);
+                clienteDAO.actualizar(clienteForm);
+            }
+            if (escritorioDAO != null) {
+                escritorioDAO.actualizar(pc);
+            }
         }
     }
 
@@ -261,7 +295,11 @@ public class FormularioEquipoController {
         txtRut.clear();
         txtNombreCliente.clear();
         txtTelefono.clear();
-        txtCodigoOrden.clear();
+        if (equipoEnEdicion == null) {
+            txtCodigoOrden.clear();
+            txtCodigoOrden.setDisable(false);
+            cmbTipoEquipo.setDisable(false);
+        }
         txtMarca.clear();
         txtModelo.clear();
         txtAnioCompra.clear();

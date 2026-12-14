@@ -7,32 +7,33 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.microfix.microfix_eft.controller.FormularioEquipoController"
+            stylesheets="@styles.css"
+            styleClass="root-pane"
             prefWidth="440.0" prefHeight="680.0">
 
     <!-- Cabecera dinámica -->
     <top>
-        <HBox spacing="10.0" alignment="CENTER_LEFT" style="-fx-background-color: #1e293b; -fx-padding: 14 18;">
-            <Label fx:id="lblTituloFormulario" text="Nueva Orden de Servicio"
-                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" />
+        <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="top-bar">
+            <Label fx:id="lblTituloFormulario" text="Nueva Orden de Servicio" styleClass="modal-title" />
         </HBox>
     </top>
 
     <!-- Formulario central con scroll -->
     <center>
-        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
-            <VBox spacing="10.0">
+        <ScrollPane fitToWidth="true" styleClass="transparent-scroll">
+            <VBox spacing="10.0" styleClass="form-container">
                 <padding>
                     <Insets top="15.0" right="18.0" bottom="15.0" left="18.0" />
                 </padding>
 
-                <Label text="1. Datos del Cliente" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+                <Label text="1. Datos del Cliente" styleClass="section-title" />
                 <TextField fx:id="txtRut" promptText="RUT (ej: 12345678-9)" />
                 <TextField fx:id="txtNombreCliente" promptText="Nombre completo del cliente" />
                 <TextField fx:id="txtTelefono" promptText="Teléfono (9 dígitos, ej: 912345678)" />
 
                 <Separator />
 
-                <Label text="2. Datos del Equipo" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+                <Label text="2. Datos del Equipo" styleClass="section-title" />
                 <ComboBox fx:id="cmbTipoEquipo" maxWidth="Infinity" promptText="Seleccione tipo de equipo" />
                 <TextField fx:id="txtCodigoOrden" promptText="Código de orden (ej: MF-0001)" />
                 <TextField fx:id="txtMarca" promptText="Marca (ej: Lenovo, ASUS)" />
@@ -41,18 +42,16 @@
                 <ComboBox fx:id="cmbTipoServicio" maxWidth="Infinity" promptText="Tipo de servicio" />
 
                 <!-- Panel específico para Notebook -->
-                <VBox fx:id="boxNotebook" spacing="8.0"
-                      style="-fx-background-color: #f1f5f9; -fx-padding: 10; -fx-background-radius: 6;">
-                    <Label text="Especificaciones Notebook" style="-fx-font-weight: bold;" />
+                <VBox fx:id="boxNotebook" spacing="8.0" styleClass="type-card">
+                    <Label text="Especificaciones Notebook" styleClass="subsection-title" />
                     <TextField fx:id="txtPantalla" promptText="Pantalla en pulgadas (11.0 - 18.4)" />
                     <ComboBox fx:id="cmbEstadoBateria" maxWidth="Infinity" promptText="Estado de batería" />
                     <CheckBox fx:id="chkCargador" text="Incluye cargador original" />
                 </VBox>
 
                 <!-- Panel específico para Computador de Escritorio -->
-                <VBox fx:id="boxEscritorio" spacing="8.0" visible="false" managed="false"
-                      style="-fx-background-color: #f1f5f9; -fx-padding: 10; -fx-background-radius: 6;">
-                    <Label text="Especificaciones PC Escritorio" style="-fx-font-weight: bold;" />
+                <VBox fx:id="boxEscritorio" spacing="8.0" visible="false" managed="false" styleClass="type-card">
+                    <Label text="Especificaciones PC Escritorio" styleClass="subsection-title" />
                     <ComboBox fx:id="cmbGabinete" maxWidth="Infinity" promptText="Formato de gabinete" />
                     <CheckBox fx:id="chkRefrigLiquida" text="Tiene refrigeración líquida" />
                     <CheckBox fx:id="chkGpuDedicada" text="Tiene tarjeta gráfica dedicada" />
@@ -61,13 +60,13 @@
                 <Separator />
 
                 <!-- Botones de acción -->
-                <Button fx:id="btnGuardar" text="Guardar Orden" maxWidth="Infinity" onAction="#handleGuardarOrden"
-                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;" />
+                <Button fx:id="btnGuardar" text="Guardar Orden" maxWidth="Infinity"
+                        onAction="#handleGuardarOrden" styleClass="btn-primary" />
                 <HBox spacing="10.0">
                     <Button fx:id="btnLimpiar" text="Limpiar Campos" maxWidth="Infinity" HBox.hgrow="ALWAYS"
-                            onAction="#handleLimpiarCampos" />
+                            onAction="#handleLimpiarCampos" styleClass="btn-secondary" />
                     <Button text="Cancelar" maxWidth="Infinity" HBox.hgrow="ALWAYS"
-                            onAction="#handleCancelar" />
+                            onAction="#handleCancelar" styleClass="btn-secondary" />
                 </HBox>
             </VBox>
         </ScrollPane>

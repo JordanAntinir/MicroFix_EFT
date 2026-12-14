@@ -8,6 +8,7 @@ import cl.duoc.microfix.microfix_eft.model.Notebook;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class GestorMicroFix {
 
@@ -39,14 +40,15 @@ public class GestorMicroFix {
         }
         String rutLimpio = rut.trim().toUpperCase();
         for (Cliente c : clientes) {
-            if (c.getRut().equalsIgnoreCase(rutLimpio)) {
+            String rutActual = c.getRut();
+            if (rutActual != null && rutActual.trim().equalsIgnoreCase(rutLimpio)) {
                 return c;
             }
         }
         return null;
     }
 
-    public void registrarEquipo(EquipoComputo equipo) throws ValidacionException {
+    public void validarEquipo(EquipoComputo equipo) throws ValidacionException {
         if (equipo == null) {
             throw new ValidacionException("El equipo no puede ser nulo.");
         }
@@ -60,7 +62,12 @@ public class GestorMicroFix {
         }
 
         validarCuposParaRegistro(equipo, dueno);
+    }
 
+    public void registrarEquipo(EquipoComputo equipo) throws ValidacionException {
+        validarEquipo(equipo);
+
+        Cliente dueno = equipo.getCliente();
         Cliente clienteRegistrado = buscarClientePorRut(dueno.getRut());
         if (clienteRegistrado == null) {
             clientes.add(dueno);
@@ -74,10 +81,11 @@ public class GestorMicroFix {
     }
 
     private void validarCuposParaRegistro(EquipoComputo equipo, Cliente dueno) throws ValidacionException {
-        String rutLimpio = dueno.getRut().trim().toUpperCase();
+        String rutLimpio = Objects.toString(dueno.getRut(), "").trim().toUpperCase();
         long cantidadCliente = 0;
         for (EquipoComputo eq : equipos) {
-            if (eq.getCliente() != null && eq.getCliente().getRut().trim().equalsIgnoreCase(rutLimpio)) {
+            if (eq.getCliente() != null
+                    && Objects.toString(eq.getCliente().getRut(), "").trim().equalsIgnoreCase(rutLimpio)) {
                 cantidadCliente++;
             }
         }
@@ -123,7 +131,8 @@ public class GestorMicroFix {
         }
         String codigoLimpio = codigoOrden.trim().toUpperCase();
         for (EquipoComputo eq : equipos) {
-            if (eq.getCodigoOrden().equalsIgnoreCase(codigoLimpio)) {
+            String codigoActual = eq.getCodigoOrden();
+            if (codigoActual != null && codigoActual.trim().equalsIgnoreCase(codigoLimpio)) {
                 return eq;
             }
         }
@@ -143,7 +152,8 @@ public class GestorMicroFix {
             throw new ValidacionException("El estado actual del equipo no es válido.");
         }
         if (indiceActual >= EquipoComputo.ESTADOS_ORDENADOS.size() - 1) {
-            throw new ValidacionException("La orden " + equipo.getCodigoOrden() + " ya se encuentra en estado " + EquipoComputo.ESTADO_ENTREGADO + ".");
+            throw new ValidacionException("La orden " + equipo.getCodigoOrden()
+                    + " ya se encuentra en estado " + EquipoComputo.ESTADO_ENTREGADO + ".");
         }
 
         String siguienteEstado = EquipoComputo.ESTADOS_ORDENADOS.get(indiceActual + 1);
@@ -158,7 +168,7 @@ public class GestorMicroFix {
         String filtroLimpio = estadoFiltro.trim();
         List<EquipoComputo> resultado = new ArrayList<>();
         for (EquipoComputo eq : equipos) {
-            if (eq.getEstado().equalsIgnoreCase(filtroLimpio)) {
+            if (Objects.toString(eq.getEstado(), "").equalsIgnoreCase(filtroLimpio)) {
                 resultado.add(eq);
             }
         }
@@ -172,7 +182,7 @@ public class GestorMicroFix {
         String filtroLimpio = tipoFiltro.trim();
         List<EquipoComputo> resultado = new ArrayList<>();
         for (EquipoComputo eq : equipos) {
-            if (eq.getTipoEquipo().equalsIgnoreCase(filtroLimpio)) {
+            if (Objects.toString(eq.getTipoEquipo(), "").equalsIgnoreCase(filtroLimpio)) {
                 resultado.add(eq);
             }
         }

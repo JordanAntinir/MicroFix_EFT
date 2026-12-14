@@ -61,7 +61,9 @@ public class MicroFixController {
     private void configurarCombos() {
         List<String> opcionesEstado = new ArrayList<>();
         opcionesEstado.add("Todos");
-        opcionesEstado.addAll(EquipoComputo.ESTADOS_ORDENADOS);
+        if (EquipoComputo.ESTADOS_ORDENADOS != null) {
+            opcionesEstado.addAll(EquipoComputo.ESTADOS_ORDENADOS);
+        }
         cmbFiltroEstado.setItems(FXCollections.observableArrayList(opcionesEstado));
         cmbFiltroEstado.setValue("Todos");
 
@@ -70,15 +72,20 @@ public class MicroFixController {
     }
 
     private void configurarTabla() {
-        colCodigo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCodigoOrden()));
-        colTipo.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTipoEquipo()));
+        colCodigo.setCellValueFactory(data -> new SimpleStringProperty(
+                seguroTexto(data.getValue().getCodigoOrden())));
+        colTipo.setCellValueFactory(data -> new SimpleStringProperty(
+                seguroTexto(data.getValue().getTipoEquipo())));
         colEquipo.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getMarca() + " " + data.getValue().getModelo()));
-        colCliente.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCliente().toString()));
-        colServicio.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTipoServicio()));
-        colEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
+                seguroTexto(data.getValue().getMarca()) + " " + seguroTexto(data.getValue().getModelo())));
+        colCliente.setCellValueFactory(data -> new SimpleStringProperty(
+                data.getValue().getCliente() != null ? data.getValue().getCliente().toString() : "Sin cliente"));
+        colServicio.setCellValueFactory(data -> new SimpleStringProperty(
+                seguroTexto(data.getValue().getTipoServicio())));
+        colEstado.setCellValueFactory(data -> new SimpleStringProperty(
+                seguroTexto(data.getValue().getEstado())));
         colCosto.setCellValueFactory(data -> new SimpleStringProperty(
-                "$" + data.getValue().calcularCostoMantencion()));
+                formatearPesos(data.getValue().calcularCostoMantencion())));
 
         tblEquipos.setItems(listaObservableEquipos);
     }
@@ -88,7 +95,9 @@ public class MicroFixController {
             List<EquipoComputo> desdeBD = new ArrayList<>();
             desdeBD.addAll(notebookDAO.listarTodos());
             desdeBD.addAll(escritorioDAO.listarTodos());
-            desdeBD.sort(Comparator.comparing(EquipoComputo::getCodigoOrden));
+            desdeBD.sort(Comparator.comparing(
+                    eq -> seguroTexto(eq.getCodigoOrden()),
+                    String.CASE_INSENSITIVE_ORDER));
 
             gestor.limpiarTodo();
             for (EquipoComputo eq : desdeBD) {
@@ -136,10 +145,12 @@ public class MicroFixController {
             );
 
             Stage stage = new Stage();
-            stage.setTitle(equipoEnEdicion == null ? "Nueva Orden" : "Editar Orden - " + equipoEnEdicion.getCodigoOrden());
+            stage.setTitle(equipoEnEdicion == null
+                    ? "Nueva Orden"
+                    : "Editar Orden - " + seguroTexto(equipoEnEdicion.getCodigoOrden()));
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
-            if (tblEquipos.getScene() != null) {
+            if (tblEquipos.getScene() != null && tblEquipos.getScene().getWindow() != null) {
                 stage.initOwner(tblEquipos.getScene().getWindow());
             }
             stage.showAndWait();
@@ -161,8 +172,8 @@ public class MicroFixController {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar Eliminación");
         confirmacion.setHeaderText(null);
-        confirmacion.setContentText("¿Desea eliminar la orden " + seleccionado.getCodigoOrden()
-                + " (" + seleccionado.getMarca() + " " + seleccionado.getModelo() + ") de Oracle Cloud?");
+        confirmacion.setContentText("¿Desea eliminar la orden " + seguroTexto(seleccionado.getCodigoOrden())
+                + " (" + seguroTexto(seleccionado.getMarca()) + " " + seguroTexto(seleccionado.getModelo()) + ") de Oracle Cloud?");
 
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
@@ -177,7 +188,7 @@ public class MicroFixController {
             }
             cargarEquiposDesdeBD();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Orden Eliminada",
-                    "La orden " + seleccionado.getCodigoOrden() + " fue eliminada correctamente.");
+                    "La orden " + seguroTexto(seleccionado.getCodigoOrden()) + " fue eliminada correctamente.");
         } catch (SQLException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos",
                     "No se pudo eliminar la orden en Oracle Cloud: " + e.getMessage());
@@ -201,8 +212,9 @@ public class MicroFixController {
                 escritorioDAO.actualizarEstado(seleccionado.getCodigoOrden(), nuevoEstado);
             }
             aplicarFiltrosYActualizarTotal();
+            tblEquipos.refresh();
             mostrarAlerta(Alert.AlertType.INFORMATION, "Estado Actualizado",
-                    "La orden " + seleccionado.getCodigoOrden() + " avanzó a: " + nuevoEstado);
+                    "La orden " + seguroTexto(seleccionado.getCodigoOrden()) + " avanzó a: " + nuevoEstado);
         } catch (ValidacionException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "No se puede avanzar", e.getMessage());
         } catch (SQLException e) {
@@ -221,9 +233,9 @@ public class MicroFixController {
             return;
         }
 
-        mostrarAlerta(Alert.AlertType.INFORMATION, "Detalle de Garantía - " + seleccionado.getCodigoOrden(),
+        mostrarAlerta(Alert.AlertType.INFORMATION, "Detalle de Garantía - " + seguroTexto(seleccionado.getCodigoOrden()),
                 seleccionado.generarDetalleGarantia()
-                        + "\nCosto total del servicio: $" + seleccionado.calcularCostoMantencion());
+                        + "\nCosto total del servicio: " + formatearPesos(seleccionado.calcularCostoMantencion()));
     }
 
     @FXML
@@ -247,13 +259,18 @@ public class MicroFixController {
 
         for (EquipoComputo eq : filtradosPorEstado) {
             String tipoEquipo = normalizarTipoEquipo(eq.getTipoEquipo());
-            if (tipoFiltro == null || tipoFiltro.equalsIgnoreCase("Todos") || tipoEquipo.equalsIgnoreCase(tipoFiltro)) {
+            if (tipoFiltro == null || tipoFiltro.equalsIgnoreCase("Todos")
+                    || (tipoEquipo != null && tipoEquipo.equalsIgnoreCase(tipoFiltro))) {
                 resultadoFinal.add(eq);
             }
         }
 
         listaObservableEquipos.setAll(resultadoFinal);
-        lblTotalIngresos.setText("Total Ingresos: $" + gestor.calcularTotalIngresos());
+
+        double totalVisible = resultadoFinal.stream()
+                .mapToDouble(EquipoComputo::calcularCostoMantencion)
+                .sum();
+        lblTotalIngresos.setText("Total Ingresos: " + formatearPesos(totalVisible));
     }
 
     private String normalizarTipoEquipo(String tipo) {
@@ -268,6 +285,14 @@ public class MicroFixController {
             return "Notebook";
         }
         return limpio;
+    }
+
+    private String seguroTexto(String valor) {
+        return valor != null ? valor : "";
+    }
+
+    private String formatearPesos(double monto) {
+        return String.format("$%,.0f", monto);
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {

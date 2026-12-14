@@ -10,37 +10,37 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.microfix.microfix_eft.controller.MicroFixController"
+            stylesheets="@styles.css"
+            styleClass="root-pane"
             prefWidth="1120.0" prefHeight="680.0">
 
     <!-- Cabecera superior -->
     <top>
-        <HBox spacing="15.0" alignment="CENTER_LEFT" style="-fx-background-color: #1e293b; -fx-padding: 14 20;">
-            <Label text="MicroFix - Gestión de Servicio Técnico"
-                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" />
+        <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="top-bar">
+            <Label text="MicroFix - Gestión de Servicio Técnico" styleClass="app-title" />
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblTotalIngresos" text="Total Ingresos: $0"
-                   style="-fx-text-fill: #38bdf8; -fx-font-size: 15px; -fx-font-weight: bold;" />
+            <Label fx:id="lblTotalIngresos" text="Total Ingresos: $0" styleClass="kpi-label" />
         </HBox>
     </top>
 
     <!-- Panel central: Filtros, tabla y acciones -->
     <center>
-        <VBox spacing="12.0">
+        <VBox spacing="12.0" styleClass="content-box">
             <padding>
                 <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
             </padding>
 
             <!-- Barra de filtros -->
-            <HBox spacing="10.0" alignment="CENTER_LEFT">
-                <Label text="Filtrar por Estado:" />
+            <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="filter-bar">
+                <Label text="Filtrar por Estado:" styleClass="field-label" />
                 <ComboBox fx:id="cmbFiltroEstado" prefWidth="170.0" onAction="#handleFiltrar" />
-                <Label text="Filtrar por Tipo:" />
+                <Label text="Filtrar por Tipo:" styleClass="field-label" />
                 <ComboBox fx:id="cmbFiltroTipo" prefWidth="180.0" onAction="#handleFiltrar" />
-                <Button text="Ver Todos" onAction="#handleRestablecerFiltros" />
+                <Button text="Ver Todos" onAction="#handleRestablecerFiltros" styleClass="btn-secondary" />
             </HBox>
 
             <!-- Tabla de órdenes -->
-            <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS" styleClass="orders-table">
                 <columns>
                     <TableColumn fx:id="colCodigo" text="Código" prefWidth="90.0" />
                     <TableColumn fx:id="colTipo" text="Tipo" prefWidth="145.0" />
@@ -53,17 +53,12 @@
             </TableView>
 
             <!-- Barra inferior de acciones sobre la tabla y fila seleccionada -->
-            <HBox spacing="10.0" alignment="CENTER_LEFT">
-                <Button text="Nueva Orden" onAction="#handleNuevaOrden"
-                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;" />
-                <Button text="Editar Seleccionado" onAction="#handleEditarEquipo"
-                        style="-fx-padding: 8 14;" />
-                <Button text="Eliminar Seleccionado" onAction="#handleEliminarEquipo"
-                        style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;" />
-                <Button text="Avanzar Estado Seleccionado" onAction="#handleAvanzarEstado"
-                        style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14;" />
-                <Button text="Ver Detalle de Garantía" onAction="#handleVerGarantia"
-                        style="-fx-padding: 8 14;" />
+            <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="action-bar">
+                <Button text="Nueva Orden" onAction="#handleNuevaOrden" styleClass="btn-primary" />
+                <Button text="Editar Seleccionado" onAction="#handleEditarEquipo" styleClass="btn-secondary" />
+                <Button text="Eliminar Seleccionado" onAction="#handleEliminarEquipo" styleClass="btn-danger" />
+                <Button text="Avanzar Estado Seleccionado" onAction="#handleAvanzarEstado" styleClass="btn-success" />
+                <Button text="Ver Detalle de Garantía" onAction="#handleVerGarantia" styleClass="btn-secondary" />
             </HBox>
         </VBox>
     </center>
