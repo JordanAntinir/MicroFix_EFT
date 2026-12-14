@@ -1,13 +1,12 @@
 package cl.duoc.microfix.microfix_eft.model;
 
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
-
-import java.time.Year;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 public abstract class EquipoComputo implements Garantizable {
+
     public static final String ESTADO_INGRESADO = "Ingresado";
     public static final String ESTADO_DIAGNOSTICO = "En Diagnostico";
     public static final String ESTADO_REPARACION = "En Reparacion";
@@ -33,6 +32,7 @@ public abstract class EquipoComputo implements Garantizable {
     ));
 
     private static final int ANIO_MINIMO = 2010;
+    private static final int ANIO_MAXIMO = 2026;
 
     private final String codigoOrden;
     private String marca;
@@ -61,7 +61,7 @@ public abstract class EquipoComputo implements Garantizable {
 
     private static String validarYNormalizarCodigo(String codigoOrden) throws ValidacionException {
         if (codigoOrden == null || !codigoOrden.trim().matches("^MF-\\d{4}$")) {
-            throw new ValidacionException("El código de orden debe tener el formato MF-0000.");
+            throw new ValidacionException("El código de orden debe tener el formato MF-0000 (ej: MF-0105).");
         }
         return codigoOrden.trim().toUpperCase();
     }
@@ -97,9 +97,8 @@ public abstract class EquipoComputo implements Garantizable {
     }
 
     public void setAnioCompra(int anioCompra) throws ValidacionException {
-        int anioActual = Year.now().getValue();
-        if (anioCompra < ANIO_MINIMO || anioCompra > anioActual) {
-            throw new ValidacionException("El año de compra debe estar entre " + ANIO_MINIMO + " y " + anioActual + ".");
+        if (anioCompra < ANIO_MINIMO || anioCompra > ANIO_MAXIMO) {
+            throw new ValidacionException("El año de compra debe estar entre " + ANIO_MINIMO + " y " + ANIO_MAXIMO + ".");
         }
         this.anioCompra = anioCompra;
     }
@@ -163,6 +162,7 @@ public abstract class EquipoComputo implements Garantizable {
     }
 
     public abstract int calcularCostoMantencion();
+
     public abstract String getTipoEquipo();
 
     @Override

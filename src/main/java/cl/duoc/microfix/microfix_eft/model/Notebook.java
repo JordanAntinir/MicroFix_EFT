@@ -1,7 +1,6 @@
 package cl.duoc.microfix.microfix_eft.model;
 
 import cl.duoc.microfix.microfix_eft.exception.ValidacionException;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -10,7 +9,7 @@ public class Notebook extends EquipoComputo {
 
     public static final String BATERIA_OPTIMA = "Optima";
     public static final String BATERIA_DESGASTADA = "Desgastada";
-    public static final String BATERIA_DANADA = "Dañada";
+    public static final String BATERIA_DANADA = "Danada";
 
     public static final List<String> ESTADOS_BATERIA = Collections.unmodifiableList(Arrays.asList(
             BATERIA_OPTIMA,
@@ -77,6 +76,9 @@ public class Notebook extends EquipoComputo {
             return null;
         }
         String limpio = estado.trim();
+        if (limpio.equalsIgnoreCase("Dañada") || limpio.equalsIgnoreCase(BATERIA_DANADA)) {
+            return BATERIA_DANADA;
+        }
         for (String valido : ESTADOS_BATERIA) {
             if (valido.equalsIgnoreCase(limpio)) {
                 return valido;
@@ -88,7 +90,7 @@ public class Notebook extends EquipoComputo {
     @Override
     public int calcularCostoMantencion() {
         int costo = SERVICIO_REPARACION_HW.equals(getTipoServicio()) ? 40000 : 25000;
-        if (BATERIA_DANADA.equals(estadoBateria)) {
+        if (BATERIA_DANADA.equalsIgnoreCase(estadoBateria) || "Dañada".equalsIgnoreCase(estadoBateria)) {
             costo += 8000;
         }
         if (tamanoPantallaPulgadas > 16.0) {
